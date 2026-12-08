@@ -159,64 +159,30 @@ h1, h2, h3, h4 { font-family: var(--font-display); }
    3. WATERMARK STYLES
 ========================================= */
 
-/* General Watermark Base */
-.watermark-bg {
-  position: absolute;
-  top: 5%;
-  left: 25px;
-  font-size: 10rem;
-  font-weight: 900;
-  color: var(--text-main);
-  opacity: 0.12; 
-  z-index: 0;
-  pointer-events: none;
-  font-family: var(--font-display);
-  line-height: 0.8;
-  letter-spacing: 10px;
-  user-select: none;
-  white-space: nowrap;
-}
-
-.watermark-bg::after {
-  content: "";
-  position: absolute; inset: 0; z-index: 1;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  mask-image: linear-gradient(to bottom, transparent 50%, black 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 50%, black 100%);
-}
-
-/* Specific Section Watermarks */
+/* Watermarks: one consistent anchor across every section */
+.watermark-bg,
 .watermark-tg, .watermark-sg, .watermark-cg, .watermark-dg, .watermark-eg {
   position: absolute;
-  left: 2%;
-  font-size: 8rem; 
-  font-weight: 900;
-  color: var(--text-main);
-  opacity: 0.12;
+  top: clamp(28px, 5vw, 68px);
+  left: clamp(12px, 2%, 28px);
   z-index: 0;
-  pointer-events: none;
-  font-family: var(--font-display);
-  line-height: 0.8;
-  letter-spacing: 10px;
-  user-select: none;
+  max-width: calc(100% - 24px);
+  color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--text-main) 15%, transparent);
+  font: 900 clamp(3.2rem, 10vw, 8rem)/.88 var(--font-display);
+  letter-spacing: clamp(2px, .8vw, 10px);
   white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 25%, transparent 92%);
+  mask-image: linear-gradient(to bottom, #000 25%, transparent 92%);
 }
 
-.watermark-tg { top: 5%; font-size: 10rem; }
-.watermark-cg { top: 18%; }
-.watermark-sg { top: 22.5%; }
-.watermark-eg { top: 22.5%; }
-.watermark-dg { top: 24.5%; }
-
-/* Common Mask */
-.watermark-tg::after, .watermark-sg::after, .watermark-cg::after, .watermark-dg::after, .watermark-eg::after {
-  content: "";
-  position: absolute; inset: 0; z-index: 1;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  mask-image: linear-gradient(to bottom, transparent 50%, black 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 50%, black 100%);
+.watermark-bg::after,
+.watermark-tg::after, .watermark-sg::after, .watermark-cg::after,
+.watermark-dg::after, .watermark-eg::after {
+  display: none;
 }
 
 /* =========================================
@@ -543,251 +509,229 @@ h1, h2, h3, h4 { font-family: var(--font-display); }
 .nav-btn:hover { background: var(--primary); color: #fff; transform: scale(1.1); }
 
 /* =========================================
-   9. GITHUB SECTION (Responsive Top Bar)
+   9. GITHUB CONTRIBUTION DASHBOARD
 ========================================= */
 .github-container {
-  background: var(--bg-card); 
-  backdrop-filter: blur(var(--card-blur)); 
-  -webkit-backdrop-filter: blur(var(--card-blur));
-  border: 1px solid var(--border-color); 
-  border-radius: 20px;
-  padding: 30px; 
-  text-align: center; 
-  transition: var(--transition);
-  position: relative; 
+  --gh-accent: var(--primary);
+  position: relative;
   z-index: 2;
+  width: 100%;
+  padding: clamp(16px, 3vw, 30px);
+  text-align: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  backdrop-filter: blur(var(--card-blur));
+  -webkit-backdrop-filter: blur(var(--card-blur));
+  transition: var(--transition);
 }
-.github-container:hover { 
-  border-color: var(--primary); 
-  box-shadow: var(--shadow); 
-}
+.github-container:hover { border-color: var(--primary); box-shadow: var(--shadow); }
 
-[data-theme="light"] .github-container {
-  background: rgba(255, 255, 255, 0.15); 
-  border: 1px solid rgba(0, 0, 0, 0.05); 
-  box-shadow: 0 10px 40px rgba(0,0,0,0.05);
-}
-
-/* --- NEW: TOP BAR STYLES --- */
 .github-top-bar {
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  align-items: center;
-  margin-bottom: 30px; /* Space between bar and graph */
-  flex-wrap: wrap; 
-  gap: 15px;
-}
-
-.gh-left-actions {
-  display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   gap: 12px;
+  margin-bottom: 24px;
 }
-
-/* Org Buttons (Apache, Owasp) */
-.gh-org-btn {
-  color: var(--text-main);
-  border: 1px solid var(--border-color);
-  padding: 6px 18px;
-  border-radius: 20px; /* Pill shape */
-  text-decoration: none;
-  font-size: 0.9rem;
-  font-weight: 500;
-  transition: var(--transition);
-  background: rgba(255, 255, 255, 0.03); 
-}
-.gh-org-btn:hover {
-  border-color: var(--primary);
-  background: var(--primary);
-  color: #fff;
-  transform: translateY(-2px);
-}
-[data-theme="light"] .gh-org-btn { background: rgba(0,0,0,0.02); }
-
-/* Dropdown Menu (More Button) */
-.gh-dropdown {
-  position: relative;
-  display: inline-block;
-}
-
-.gh-more-btn {
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border-color);
-  color: var(--text-main);
-  border-radius: 8px; /* Slightly square like your image */
-  width: 34px;
-  height: 34px;
+.gh-left-actions, .gh-view-controls {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.gh-org-btn, .gh-mode-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 7px 15px;
+  color: var(--text-main);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  font-size: .82rem;
+  text-decoration: none;
   cursor: pointer;
   transition: var(--transition);
 }
-.gh-more-btn:hover {
+.gh-org-btn:hover, .gh-mode-btn:hover {
+  color: var(--on-primary);
+  background: var(--primary);
   border-color: var(--primary);
-  color: var(--primary);
+  transform: translateY(-2px);
 }
-[data-theme="light"] .gh-more-btn { background: rgba(0,0,0,0.02); }
+.gh-mode-btn.active {
+  color: var(--on-primary);
+  background: var(--primary);
+  border-color: var(--primary);
+  font-weight: 700;
+}
 
-/* --- DROPDOWN CONTAINER (Scrolling Fixed Here) --- */
+/* More menu */
+.gh-dropdown { position: relative; }
+.gh-more-btn {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: var(--text-main);
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 9px;
+  cursor: pointer;
+}
+.gh-more-btn:hover { color: var(--primary-text); border-color: var(--primary); }
 .gh-dropdown-content {
   display: none;
   position: absolute;
-  top: 120%;
+  top: calc(100% + 8px);
   left: 0;
-  background: var(--bg-card);
-  min-width: 140px;
-  box-shadow: 0px 10px 30px rgba(0,0,0,0.3);
-  border: 1px solid var(--border-color);
-  border-radius: 12px;
-  z-index: 100;
+  z-index: 20;
+  min-width: 155px;
+  max-height: 220px;
+  overflow: auto;
   flex-direction: column;
   text-align: left;
-  
-  /* Scrolling Properties applied to the main box */
-  max-height: 220px; 
-  overflow-y: auto;  
-  overflow-x: hidden; 
+  background: var(--bg-soft);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
 }
-
-/* Custom Scrollbar for Dropdown */
-.gh-dropdown-content::-webkit-scrollbar {
-  width: 6px;
-}
-.gh-dropdown-content::-webkit-scrollbar-track {
-  background: transparent;
-}
-.gh-dropdown-content::-webkit-scrollbar-thumb {
-  background-color: var(--primary); 
-  border-radius: 10px;
-}
-
-/* Show dropdown on hover (Desktop) */
-.gh-dropdown:hover .gh-dropdown-content { display: flex; }
-
-/* Show dropdown on tap (Mobile JS trigger) */
-.gh-dropdown-content.show-menu {
-  display: flex !important;
-}
-
-/* Dropdown Links */
+.gh-dropdown:hover .gh-dropdown-content,
+.gh-dropdown-content.show-menu { display: flex; }
 .gh-dropdown-content a {
+  padding: 11px 14px;
   color: var(--text-main);
-  padding: 12px 16px;
   text-decoration: none;
-  display: block;
-  font-size: 0.9rem;
-  transition: background 0.2s;
-  border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-size: .84rem;
 }
-.gh-dropdown-content a:last-child { border-bottom: none; }
-.gh-dropdown-content a:hover {
-  background: var(--tint); /* subtle primary highlight */
-  color: var(--primary);
-}
+.gh-dropdown-content a:hover { color: var(--primary-text); background: var(--tint); }
 
-/* Center Text */
-.gh-center-text p {
-  margin: 0;
-  color: var(--text-muted);
-  font-size: 0.95rem;
+/* Dashboard and radial chart */
+.gh-dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(18px, 4vw, 44px);
 }
-
-/* GitHub Icon */
-.gh-right-actions .gh-icon-btn {
-  color: var(--text-main);
-  font-size: 1.6rem;
-  transition: var(--transition);
-  display: inline-block;
-}
-.gh-right-actions .gh-icon-btn:hover {
-  color: var(--primary);
-  transform: scale(1.1);
-}
-
-/* --- GRAPH STYLES --- */
-.graph-wrapper { 
-  overflow-x: auto; 
-  padding-bottom: 15px; 
-  scrollbar-width: thin; 
-  scrollbar-color: var(--primary) transparent;
+.gh-visual-area { display: grid; place-items: center; min-width: 0; }
+.gh-radial { position: relative; width: min(100%, 390px); aspect-ratio: 1; }
+.gh-radial svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.gh-radial-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
   display: flex;
-  justify-content: center; /* Ensures graph stays centered */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: clamp(92px, 9vw, 120px);
+  aspect-ratio: 1;
+  padding: 8px;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background: var(--bg-card);
+  box-shadow: 0 0 30px rgba(0,0,0,.08);
 }
-.gh-chart { 
-  width: 100%; 
-  min-width: 600px; 
-  max-width: 850px; 
-  margin: 0 auto; 
+.gh-radial-center strong { color: var(--primary); font-size: clamp(1.25rem, 3vw, 2rem); }
+.gh-radial-center span { max-width: 90px; margin-top: 3px; color: var(--text-muted); font-size: .65rem; }
+.gh-radial-mark { transform-box: fill-box; transform-origin: center; animation: ghMarkAppear .5s ease both; }
+@keyframes ghMarkAppear { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: scale(1); } }
+
+/* Dashboard copy and statistic cards */
+.gh-info-area { width: 100%; min-width: 0; text-align: left; }
+.gh-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  color: var(--text-muted);
+  background: var(--tint);
+  border-radius: 999px;
+  font-size: .72rem;
 }
-
-
-/* =========================================
-   MEDIA QUERIES (Mobile Responsiveness)
-========================================= */
-@media screen and (max-width: 900px) {
-  /* On tablets, let the layout wrap naturally */
-  .github-top-bar {
-    justify-content: center;
-  }
-  .gh-center-text {
-    order: -1; /* Pushes the text to the top line */
-    width: 100%;
-    margin-bottom: 10px;
-  }
+.gh-status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); }
+.gh-info-area h3 { margin: 14px 0; color: var(--text-main); font-size: clamp(1.4rem, 3vw, 2rem); }
+.gh-description { max-width: 450px; color: var(--text-muted); font-size: .85rem; line-height: 1.7; }
+.gh-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+  width: 100%;
+  margin-top: 20px;
 }
+.gh-stat-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  gap: 6px;
+  padding: 15px 13px;
+  text-align: left;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  transition: var(--transition);
+}
+.gh-stat-card:hover { transform: translateY(-3px); border-color: var(--primary); box-shadow: var(--shadow); }
+.gh-stat-card strong { color: var(--primary); font-size: 1.45rem; overflow-wrap: anywhere; }
+.gh-stat-card span { color: var(--text-muted); font-size: .73rem; line-height: 1.4; }
+.gh-total-card { background: var(--tint); border-color: var(--primary); }
+.gh-legend { display: flex; align-items: center; gap: 7px; margin-top: 16px; color: var(--text-muted); font-size: .7rem; }
+.gh-legend i { width: 10px; height: 10px; border-radius: 3px; background: var(--primary); opacity: .2; }
+.gh-legend i:nth-of-type(2) { opacity: .4; }
+.gh-legend i:nth-of-type(3) { opacity: .65; }
+.gh-legend i:nth-of-type(4) { opacity: 1; }
+.gh-updated { margin-top: 11px; color: var(--text-muted); font-size: .7rem; line-height: 1.5; }
 
-@media screen and (max-width: 600px) {
-  .github-container {
-    padding: 30px 10px; /* Reduced side padding to give elements more room */
-  }
+/* Text profile link; no duplicate GitHub icon */
+.gh-profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 14px;
+  color: var(--primary-text);
+  text-decoration: none;
+  font-size: .84rem;
+}
+.gh-profile-link:hover { text-decoration: underline; opacity: .85; }
+.gh-right-actions { display: none; }
 
-  .github-top-bar {
-    display: flex;
-    flex-direction: row; /* Forces the left and right actions onto the same line */
-    flex-wrap: nowrap;   /* Prevents wrapping to a second line */
-    justify-content: center; 
-    align-items: center;
-    gap: 10px; /* Space between the button group and the Github icon */
-  }
-  
-  .gh-left-actions {
-    display: flex;
-    flex-direction: row; 
-    justify-content: center; 
-    align-items: center;
-    width: auto; /* Reset from 100% so it only takes up needed space */
-    flex-wrap: nowrap; 
-    gap: 8px; /* Tighter gap between the 3 buttons */
-  }
-  
-  /* Shrink buttons a bit more so all 4 elements fit on tiny screens */
-  .gh-org-btn {
-    font-size: 0.8rem;
-    padding: 6px 10px;
-  }
-  .gh-more-btn {
-    width: 32px;
-    height: 32px;
-  }
-
-  /* Center the expanded Dropdown box */
-  .gh-dropdown-content {
-    left: 50%;
-    transform: translateX(-50%);
-    min-width: 140px;
-  }
-
-  .gh-right-actions {
-    display: flex;
-    justify-content: center;
-    width: auto; /* Reset from 100% */
-  }
-  
-  /* Adjust Github Icon size to match the button height */
-  .gh-right-actions .gh-icon-btn {
-    font-size: 2rem; 
-  }
+/* Responsive GitHub dashboard */
+@media (max-width: 900px) {
+  .github-top-bar { justify-content: center; }
+  .gh-dashboard { grid-template-columns: 1fr; gap: 16px; }
+  .gh-radial { width: min(100%, 330px); }
+  .gh-info-area { text-align: center; }
+  .gh-description { margin-inline: auto; }
+  .gh-legend { justify-content: center; }
+}
+@media (max-width: 600px) {
+  .github-section .container { width: 100%; max-width: 100%; padding-inline: 12px; }
+  .github-container { padding: 15px 11px; border-radius: 16px; }
+  .github-top-bar { flex-direction: column; gap: 11px; margin-bottom: 14px; }
+  .gh-left-actions, .gh-view-controls { gap: 7px; }
+  .gh-org-btn, .gh-mode-btn { min-height: 38px; padding: 6px 10px; font-size: .72rem; }
+  .gh-more-btn { width: 38px; height: 38px; }
+  .gh-radial { width: min(100%, 285px); }
+  .gh-radial-center { width: 94px; }
+  .gh-info-area h3 { font-size: 1.4rem; }
+  .gh-description { padding-inline: 5px; font-size: .79rem; }
+  .gh-stats-grid { gap: 8px; margin-top: 16px; }
+  .gh-stat-card { padding: 12px 10px; border-radius: 12px; }
+  .gh-stat-card strong { font-size: 1.25rem; }
+  .gh-stat-card span { font-size: .66rem; }
+  .gh-legend { justify-content: center; flex-wrap: wrap; }
+}
+@media (max-width: 360px) {
+  .gh-org-btn, .gh-mode-btn { padding-inline: 8px; font-size: .68rem; }
+  .gh-stat-card { padding: 10px 8px; }
+  .gh-stat-card strong { font-size: 1.1rem; }
 }
 
 /* =========================================
@@ -921,22 +865,17 @@ h1, h2, h3, h4 { font-family: var(--font-display); }
   .section-heading { font-size: 2rem; margin-bottom: 5px; }
   .section-sub { margin-bottom: 2.5rem; font-size: 0.95rem; }
 
-  /* Watermark Fixes */
-  .watermark-bg {
-    font-size: 4rem; left: 25px; top: 120px;
-    width: auto; text-align: left; transform: none;
-    letter-spacing: 5px; opacity: 0.12;
+  /* Watermarks: same starting alignment on every phone section */
+  .watermark-bg,
+  .watermark-tg, .watermark-sg, .watermark-cg, .watermark-dg, .watermark-eg {
+    top: 58px;
+    left: 12px;
+    max-width: calc(100% - 24px);
+    font-size: clamp(2rem, 9vw, 3.4rem);
+    line-height: .95;
+    letter-spacing: 2px;
+    -webkit-text-stroke-width: 1px;
   }
-  .watermark-tg, .watermark-cg, .watermark-dg, .watermark-eg {
-    font-size: 3rem; font-weight: 900; pointer-events: none;
-    transform: none; letter-spacing: 10px; opacity: 0.12; left: 2%;
-  }
-  .watermark-sg { font-size: 2rem;}
-  .watermark-tg { top: 5%; font-size: 4rem; }
-  .watermark-sg { top: 14%; }
-  .watermark-cg { top: 16.5%; left: 1%; }
-  .watermark-eg { top: 8.54%; left: 1%; }
-  .watermark-dg { top: 23.4%; left: 1%; }
 
   /* Navbar */
   .hamburger { display: block; z-index: 1001; }
@@ -1451,4 +1390,3 @@ body::before {
 .social-icons-vertical a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; }
 .gh-org-btn { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; }
 .gh-more-btn { min-width: 44px; min-height: 44px; }
-.gh-right-actions .gh-icon-btn { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }

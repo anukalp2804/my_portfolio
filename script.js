@@ -338,19 +338,553 @@ document.querySelectorAll('.stat-num').forEach((el) => {
 });
 
 // --- GitHub "more" dropdown: tap/click support (hover does not exist on phones) ---
-(function () {
-  const btn = document.querySelector('.gh-more-btn');
-  const menu = document.querySelector('.gh-dropdown-content');
-  if (!btn || !menu) return;
-  const close = () => { menu.classList.remove('show-menu'); btn.setAttribute('aria-expanded', 'false'); };
-  btn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    const open = menu.classList.toggle('show-menu');
-    btn.setAttribute('aria-expanded', String(open));
-  });
-  document.addEventListener('click', close);
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-})();
+
+
+/* =========================================
+   GITHUB CONTRIBUTION DASHBOARD
+========================================= */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    /* =====================================
+       CONFIGURATION
+    ===================================== */
+
+    const GITHUB_USERNAME = "anukalp2804";
+
+    const API_URL =
+        `https://github-contributions-api.jogruber.de/v4/${encodeURIComponent(GITHUB_USERNAME)}?y=last`;
+
+    const container =
+        document.querySelector(".github-container");
+
+    const svg =
+        document.getElementById("ghRadial");
+
+    const totalElement =
+        document.getElementById("totalContributions");
+
+    const radialTotal =
+        document.getElementById("radialTotal");
+
+    const updatedElement =
+        document.getElementById("ghLastUpdated");
+
+    if (
+        !container ||
+        !svg ||
+        !totalElement ||
+        !radialTotal ||
+        !updatedElement
+    ) {
+        console.warn("GitHub dashboard elements are missing.");
+        return;
+    }
+
+    const NS = "http://www.w3.org/2000/svg";
+
+    const CENTER = 200;
+
+    let contributionData = [];
+
+    /* =====================================
+       FETCH GITHUB CONTRIBUTIONS
+    ===================================== */
+
+    async function fetchGitHubContributions() {
+
+        try {
+
+            totalElement.textContent = "...";
+            radialTotal.textContent = "...";
+
+            updatedElement.textContent =
+                "Loading GitHub contributions...";
+
+            const response = await fetch(API_URL, {
+                headers: {
+                    Accept: "application/json"
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error(
+                    `GitHub API returned ${response.status}`
+                );
+            }
+
+            const data = await response.json();
+
+            // Validate API response
+            if (
+                !data ||
+                !Array.isArray(data.contributions) ||
+                !data.total
+            ) {
+                throw new Error(
+                    "Invalid GitHub contribution response."
+                );
+            }
+
+            /*
+             * IMPORTANT:
+             * Use lastYear only.
+             * Do not add all calendar-year totals.
+             */
+
+            const apiTotal = Number(data.total.lastYear);
+
+            /*
+             * Fallback:
+             * Calculate the total from the daily data
+             * if lastYear is unavailable.
+             */
+
+            const calculatedTotal =
+                data.contributions.reduce((sum, day) => {
+
+                    return sum + Number(day.count || 0);
+
+                }, 0);
+
+            const total =
+                Number.isFinite(apiTotal) && apiTotal >= 0
+                    ? apiTotal
+                    : calculatedTotal;
+
+            // Keep the actual returned daily contribution history
+            contributionData = [...data.contributions].sort(
+                (a, b) => a.date.localeCompare(b.date)
+            );
+
+            // Update both contribution numbers
+            const formattedTotal =
+                total.toLocaleString("en-US");
+
+            totalElement.textContent = formattedTotal;
+
+            radialTotal.textContent = formattedTotal;
+
+            // Draw initial radial graph
+            drawRadial("rays");
+
+            updatedElement.textContent =
+                "Showing my GitHub contributions for the last 12 months.";
+
+        } catch (error) {
+
+            console.error(
+                "GitHub contribution error:",
+                error
+            );
+
+            totalElement.textContent = "N/A";
+
+            radialTotal.textContent = "N/A";
+
+            updatedElement.textContent =
+                "Unable to load GitHub activity. Please try again later.";
+
+        }
+
+    }
+
+    /* =====================================
+       SVG ELEMENT CREATOR
+    ===================================== */
+
+    function createSVGElement(tag, attributes = {}) {
+
+        const element =
+            document.createElementNS(NS, tag);
+
+        Object.entries(attributes).forEach(([key, value]) => {
+
+            element.setAttribute(key, value);
+
+        });
+
+        return element;
+
+    }
+
+    /* =====================================
+       GET MAIN THEME COLOR
+    ===================================== */
+
+    function getAccentColor() {
+
+        const color = getComputedStyle(container)
+            .getPropertyValue("--gh-accent")
+            .trim();
+
+        return color || "#ffc21c";
+
+    }
+
+    /* =====================================
+       DRAW RADIAL CONTRIBUTION GRAPH
+    ===================================== */
+
+    function drawRadial(mode = "rays") {
+
+        svg.innerHTML = "";
+
+        if (!contributionData.length) {
+            return;
+        }
+
+        const accent = getAccentColor();
+
+        const days = contributionData;
+
+        const totalDays = days.length;
+
+        const maxCount = Math.max(
+            ...days.map(day => Number(day.count) || 0),
+            1
+        );
+
+        // Background glow
+        svg.appendChild(
+            createSVGElement("circle", {
+                cx: CENTER,
+                cy: CENTER,
+                r: 155,
+                fill: accent,
+                opacity: "0.025"
+            })
+        );
+
+        // Guide circles
+        [75, 105, 135].forEach(radius => {
+
+            svg.appendChild(
+                createSVGElement("circle", {
+                    cx: CENTER,
+                    cy: CENTER,
+                    r: radius,
+                    fill: "none",
+                    stroke: accent,
+                    "stroke-opacity": "0.15",
+                    "stroke-dasharray": "2 7"
+                })
+            );
+
+        });
+
+        // Draw each day
+        days.forEach((day, index) => {
+
+            const count = Number(day.count) || 0;
+
+            const angle =
+                (Math.PI * 2 * index / totalDays)
+                - Math.PI / 2;
+
+            /*
+             * Calculate intensity using logarithmic scaling.
+             * This keeps high contribution days from
+             * dominating the entire visualization.
+             */
+
+            const intensity =
+                Math.log1p(count) / Math.log1p(maxCount);
+
+            const innerRadius = 83;
+
+            const outerRadius =
+                100 + intensity * 75;
+
+            const x1 =
+                CENTER + Math.cos(angle) * innerRadius;
+
+            const y1 =
+                CENTER + Math.sin(angle) * innerRadius;
+
+            const x2 =
+                CENTER + Math.cos(angle) * outerRadius;
+
+            const y2 =
+                CENTER + Math.sin(angle) * outerRadius;
+
+            const opacity =
+                count === 0
+                    ? 0.12
+                    : 0.4 + intensity * 0.6;
+
+            /* =================================
+               RAYS MODE
+            ================================= */
+
+            if (mode === "rays") {
+
+                const line = createSVGElement("line", {
+
+                    x1,
+                    y1,
+
+                    x2: count === 0 ? x1 + 1 : x2,
+
+                    y2: count === 0 ? y1 : y2,
+
+                    stroke: accent,
+
+                    "stroke-width":
+                        count > 0
+                            ? 1 + intensity * 2
+                            : 1,
+
+                    "stroke-linecap": "round",
+
+                    opacity
+
+                });
+
+                line.classList.add("gh-radial-mark");
+
+                const title =
+                    createSVGElement("title");
+
+                title.textContent =
+                    `${day.date}: ${count} contributions`;
+
+                line.appendChild(title);
+
+                svg.appendChild(line);
+
+            }
+
+            /* =================================
+               RING MODE
+            ================================= */
+
+            else if (mode === "ring") {
+
+                const radius =
+                    110 + intensity * 55;
+
+                const x =
+                    CENTER + Math.cos(angle) * radius;
+
+                const y =
+                    CENTER + Math.sin(angle) * radius;
+
+                const dot = createSVGElement("circle", {
+
+                    cx: x,
+                    cy: y,
+
+                    r: count > 0
+                        ? 1.5 + intensity * 3
+                        : 1,
+
+                    fill: accent,
+
+                    opacity
+
+                });
+
+                dot.classList.add("gh-radial-mark");
+
+                const title =
+                    createSVGElement("title");
+
+                title.textContent =
+                    `${day.date}: ${count} contributions`;
+
+                dot.appendChild(title);
+
+                svg.appendChild(dot);
+
+            }
+
+            /* =================================
+               ORBIT MODE
+            ================================= */
+
+            else if (mode === "orbit") {
+
+                const radius =
+                    95 + intensity * 65;
+
+                const x =
+                    CENTER + Math.cos(angle) * radius;
+
+                const y =
+                    CENTER + Math.sin(angle) * radius;
+
+                const dot = createSVGElement("circle", {
+
+                    cx: x,
+                    cy: y,
+
+                    r: count > 0
+                        ? 2 + intensity * 2
+                        : 1,
+
+                    fill: accent,
+
+                    opacity
+
+                });
+
+                dot.classList.add("gh-radial-mark");
+
+                const title =
+                    createSVGElement("title");
+
+                title.textContent =
+                    `${day.date}: ${count} contributions`;
+
+                dot.appendChild(title);
+
+                svg.appendChild(dot);
+
+            }
+
+        });
+
+        /* =====================================
+           MONTH LABELS
+        ===================================== */
+
+        const months = [
+            "Jan", "Feb", "Mar", "Apr",
+            "May", "Jun", "Jul", "Aug",
+            "Sep", "Oct", "Nov", "Dec"
+        ];
+
+        months.forEach((month, index) => {
+
+            const angle =
+                (Math.PI * 2 * index / 12)
+                - Math.PI / 2;
+
+            const x =
+                CENTER + Math.cos(angle) * 185;
+
+            const y =
+                CENTER + Math.sin(angle) * 185;
+
+            const label = createSVGElement("text", {
+
+                x,
+                y,
+
+                fill: "var(--text-muted)",
+
+                "font-size": "10",
+
+                "text-anchor": "middle",
+
+                "dominant-baseline": "middle"
+
+            });
+
+            label.textContent = month;
+
+            svg.appendChild(label);
+
+        });
+
+    }
+
+    /* =====================================
+       ORBIT / RING / RAYS BUTTONS
+    ===================================== */
+
+    const modeButtons =
+        container.querySelectorAll(".gh-mode-btn");
+
+    modeButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            const mode = button.dataset.mode;
+
+            modeButtons.forEach(btn => {
+
+                btn.classList.remove("active");
+
+            });
+
+            button.classList.add("active");
+
+            drawRadial(mode);
+
+        });
+
+    });
+
+    /* =====================================
+       MORE OPTIONS DROPDOWN
+    ===================================== */
+
+    const moreButton =
+        container.querySelector(".gh-more-btn");
+
+    const dropdown =
+        container.querySelector(".gh-dropdown-content");
+
+    if (moreButton && dropdown) {
+
+        function closeDropdown() {
+
+            dropdown.classList.remove("show-menu");
+
+            moreButton.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+        }
+
+        moreButton.addEventListener("click", event => {
+
+            event.stopPropagation();
+
+            const isOpen =
+                dropdown.classList.toggle("show-menu");
+
+            moreButton.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+
+        });
+
+        document.addEventListener("click", event => {
+
+            if (!container.contains(event.target)) {
+
+                closeDropdown();
+
+            }
+
+        });
+
+        document.addEventListener("keydown", event => {
+
+            if (event.key === "Escape") {
+
+                closeDropdown();
+
+            }
+
+        });
+
+    }
+
+    /* =====================================
+       INITIALIZE DASHBOARD
+    ===================================== */
+
+    fetchGitHubContributions();
+
+});
+
+
 
 // =====================================================================
 // SECURITY HARDENING (no inline code in the HTML any more)

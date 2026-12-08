@@ -2,7 +2,7 @@
 <html lang="en" data-theme="dark" data-palette="gold">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://api.web3forms.com https://*.goatcounter.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://gc.zgo.at; style-src 'self'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://api.web3forms.com https://*.goatcounter.com https://github-contributions-api.jogruber.de; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Anukalp Pandey | Backend Developer</title>
@@ -547,46 +547,209 @@
   </section>
 
 
-<!-- github section    -->
+<!-- GitHub Section -->
 <section id="github-stats" class="section github-section">
-  <div class="watermark-dg" aria-hidden="true">GITHUB</div>
+
+    <div class="watermark-dg" aria-hidden="true">GITHUB</div>
+
     <h2 class="sr-only">Open source contributions</h2>
 
-  <div class="container">
-     <p class="section-sub gh-centered-text">My contributions and activity on GitHub.</p>
-    
-    <div class="github-container hidden-up">
-      
-      <div class="github-top-bar">
-        
-        <div class="gh-left-actions">
-          <a href="Organization/Apache/index.html" class="gh-org-btn">Apache</a>
-          <a href="Organization/Owasp/index.html" class="gh-org-btn">Owasp</a>
-          
-          <div class="gh-dropdown">
-            <button class="gh-more-btn" type="button" title="More Options" aria-label="More options" aria-haspopup="true" aria-expanded="false"><i class="fas fa-ellipsis-v"></i></button>
-            <div class="gh-dropdown-content">
-              <a href="#">Documentations</a>
+    <div class="container">
+
+        <p class="section-sub gh-centered-text">
+            My contributions and activity on GitHub.
+        </p>
+
+        <div class="github-container hidden-up">
+
+            <!-- Top bar -->
+            <div class="github-top-bar">
+
+                <div class="gh-left-actions">
+
+                    <a href="Organization/Apache/index.html"
+                       class="gh-org-btn">
+                        Apache
+                    </a>
+
+                    <a href="Organization/Owasp/index.html"
+                       class="gh-org-btn">
+                        OWASP
+                    </a>
+
+                    <div class="gh-dropdown">
+
+                        <button class="gh-more-btn"
+                                type="button"
+                                title="More Options"
+                                aria-label="More options"
+                                aria-haspopup="true"
+                                aria-expanded="false">
+
+                            <i class="fas fa-ellipsis-v"></i>
+
+                        </button>
+
+                        <div class="gh-dropdown-content">
+
+                            <a href="#">Documentations</a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Visualization controls -->
+                <div class="gh-view-controls">
+
+                    <button class="gh-mode-btn"
+                            data-mode="orbit">
+                        Orbit
+                    </button>
+
+                    <button class="gh-mode-btn"
+                            data-mode="ring">
+                        Ring
+                    </button>
+
+                    <button class="gh-mode-btn active"
+                            data-mode="rays">
+                        Rays
+                    </button>
+
+                </div>
+
             </div>
-          </div>
+
+            <!-- Dashboard -->
+            <div class="gh-dashboard">
+
+                <!-- Contribution visualization -->
+                <div class="gh-visual-area">
+
+                    <div class="gh-radial">
+
+                        <svg id="ghRadial"
+                             viewBox="0 0 400 400"
+                             role="img"
+                             aria-label="GitHub contribution visualization">
+                        </svg>
+
+                        <div class="gh-radial-center">
+
+                            <strong id="radialTotal">--</strong>
+
+                            <span>Total contributions</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Information -->
+                <div class="gh-info-area">
+
+                    <span class="gh-status">
+
+                        <span class="gh-status-dot"></span>
+
+                        Open-source contributor
+
+                    </span>
+
+                    <h3>A year of open source</h3>
+
+                    <p class="gh-description">
+
+                        Every contribution tells a story.
+                        From fixing issues to improving documentation,
+                        I enjoy contributing to projects that make a difference.
+
+                    </p>
+
+                    <!-- Four statistic cards -->
+                    <div class="gh-stats-grid">
+
+                        <div class="gh-stat-card">
+
+                            <strong>40+</strong>
+
+                            <span>Merged PRs</span>
+
+                        </div>
+
+                        <div class="gh-stat-card">
+
+                            <strong>2</strong>
+
+                            <span>Open-source orgs</span>
+
+                        </div>
+
+                        <div class="gh-stat-card">
+
+                            <strong>6</strong>
+
+                            <span>Hacktoberfest PRs</span>
+
+                        </div>
+
+                        <!-- Dynamic contribution card -->
+                        <div class="gh-stat-card gh-total-card">
+
+                            <strong id="totalContributions">--</strong>
+
+                            <span>Total Contributions</span>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Contribution legend -->
+                    <div class="gh-legend">
+
+                        <span>Less</span>
+
+                        <i></i>
+                        <i></i>
+                        <i></i>
+                        <i></i>
+
+                        <span>More</span>
+
+                    </div>
+
+                    <p id="ghLastUpdated"
+                       class="gh-updated"
+                       aria-live="polite">
+
+                        Loading GitHub activity...
+
+                    </p>
+
+                    <a href="https://github.com/anukalp2804"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="gh-profile-link">
+
+                        View my GitHub profile
+
+                        <i class="fas fa-arrow-up-right-from-square"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
         </div>
 
-        <div class="gh-right-actions">
-          <a href="https://github.com/anukalp2804" target="_blank" rel="noopener noreferrer" class="gh-icon-btn" title="View GitHub Profile">
-            <i class="fab fa-github"></i>
-          </a>
-        </div>
-
-      </div>
-
-      <div class="graph-wrapper">
-         <img src="https://ghchart.rshah.org/7000ff/anukalp2804" alt="GitHub Contribution Graph" class="gh-chart" loading="lazy">
-      </div>
-      
     </div>
-  </div>
-  
+
 </section>
+
 
 
   <!-- contact section  -->
