@@ -210,341 +210,661 @@
     </div>
   </section>
 
-  <!-- skill section -->
-  <section id="skills" class="section skills-section">
+<!-- Font Awesome 6: add this once inside <head> -->
+<link
+    rel="stylesheet"
+    href="./vendor/fontawesome/css/all.min.css"
+>
+
+<!-- =========================================
+     SKILLS & CERTIFICATIONS SECTION
+========================================= -->
+
+<section id="skills" class="section skills-section">
+
     <div class="watermark-sg" aria-hidden="true">CREDENTIALS</div>
-    <h2 class="sr-only">Skills and certifications</h2>
+
+    <h2 class="sr-only">Skills and Certifications</h2>
 
     <div class="container">
-      <!-- <h2 class="section-heading hidden-up">Tech Arsenal</h2> -->
-      <p class="section-sub section-sub--mono hidden-up">My technical expertise and certifications.</p>
-      
-      <div class="arsenal-grid hidden-up">
-        
-        <div class="arsenal-card">
-          <div class="card-header">
-             <div class="card-icon"><i class="fas fa-code"></i></div>
-             <h3>Technical Skills</h3>
-          </div>
-          
-          <p>Core technologies I work with.</p>
-          
-          <div class="preview-tags">
-            <span class="skill-tag">Java</span>
-            <span class="skill-tag">SQL</span>
-            <span class="skill-tag">Python</span>
-          </div>
 
-          <button class="plus-btn" data-modal-open="skillsModal" title="View Full Tech Stack">
-            <i class="fas fa-plus"></i>
-          </button>
-        </div>
+        <p class="section-sub section-sub--mono hidden-up">
+            My technical expertise and certifications.
+        </p>
 
-        <div class="arsenal-card">
-          <div class="card-header">
-             <div class="card-icon"><i class="fas fa-certificate"></i></div>
-             <h3>Certifications</h3>
-          </div>
-          
-          <p>Recognitions and courses completed.</p>
-          
-          <div class="cert-preview-list">
-            <div class="cert-mini-item"><i class="fas fa-medal"></i>Web Development</div>
-            <div class="cert-mini-item"><i class="fas fa-medal"></i>Java</div>
-            <div class="cert-mini-item"><i class="fas fa-medal"></i>Python</div>
-          </div>
+        <div class="skills-layout">
 
-          <button class="plus-btn" data-modal-open="certsModal" title="View All Certifications">
-            <i class="fas fa-plus"></i>
-          </button>
-        </div>
+            <!-- LEFT: UNIFIED SKILLS HUB -->
 
-      </div>
+            <div class="skills-hub hidden-up">
+
+                <header class="skills-hub-header">
+                    <div>
+                        <span class="skills-hub-kicker">
+                            <span class="skills-live-dot"></span>
+                            DEVELOPER PROFILE
+                        </span>
+
+                        <h3>My Tech Universe</h3>
+
+                        <p>
+                            Technologies I use and milestones I've achieved.
+                        </p>
+                    </div>
+
+                    <span class="skills-hub-index">01 / 02</span>
+                </header>
+
+
+                <!-- TABS -->
+
+                <div class="skills-tabs"
+                     role="tablist"
+                     aria-label="Developer profile sections"
+                     data-active="skills">
+
+                    <button
+                        class="skills-tab active"
+                        id="skillsTab"
+                        type="button"
+                        role="tab"
+                        aria-selected="true"
+                        aria-controls="skillsPanel">
+
+                        <i class="fas fa-code" aria-hidden="true"></i>
+                        <span>Technical Skills</span>
+                    </button>
+
+                    <button
+                        class="skills-tab"
+                        id="certsTab"
+                        type="button"
+                        role="tab"
+                        aria-selected="false"
+                        aria-controls="certsPanel"
+                        tabindex="-1">
+
+                        <i class="fas fa-award" aria-hidden="true"></i>
+                        <span>Certifications</span>
+                    </button>
+
+                    <span class="skills-tab-indicator"
+                          aria-hidden="true"></span>
+                </div>
+
+
+                <!-- =================================
+                     TECHNICAL SKILLS PANEL
+                ================================== -->
+
+                <div
+                    class="skills-panel"
+                    id="skillsPanel"
+                    role="tabpanel"
+                    aria-labelledby="skillsTab"
+                    tabindex="0">
+
+                    <div class="panel-heading">
+                        <div>
+                            <span class="panel-overline">
+                                THE TECHNOLOGY ORBIT
+                            </span>
+
+                            <h4>My Technical Arsenal</h4>
+
+                            <p>
+                                A universe of tools, languages and technologies.
+                            </p>
+                        </div>
+
+                        <span class="panel-count">12 TECHNOLOGIES</span>
+                    </div>
+
+
+                    <!-- =================================
+                         THREE-INDEPENDENT-ORBIT SYSTEM
+                    ================================== -->
+
+                    <div class="tech-orbit">
+
+    <div class="orbit-ambient"></div>
+
+    <!-- Outer orbit: 5 icons -->
+    <div class="orbit-track orbit-outer">
+        <span class="orbit-item"><span class="orbit-icon"><i class="fab fa-java"></i></span></span>
+        <span class="orbit-item"><span class="orbit-icon"><i class="fab fa-python"></i></span></span>
+        <span class="orbit-item"><span class="orbit-icon"><i class="fab fa-github"></i></span></span>
+        <span class="orbit-item"><span class="orbit-icon"><i class="fab fa-linux"></i></span></span>
+        <span class="orbit-item"><span class="orbit-icon"><i class="fab fa-git-alt"></i></span></span>
     </div>
-  </section>
 
-  <div id="skillsModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="skillsModalTitle">
-  <div class="modal-content wireframe-modal">
-    <button class="close-modal" data-modal-close="skillsModal" aria-label="Close Modal" title="Close">&times;</button>
-    
-    <h2 class="wireframe-header" id="skillsModalTitle">
-      FULL_TECH_STACK
-    </h2>
-    
-    <div class="modal-body wireframe-body">
-      
-      <div class="skill-group">
-        <h4>FRONTEND_DEV</h4>
-        <div class="skill-list">
-           <span class="skill-tag">HTML5</span>
-           <span class="skill-tag">CSS3</span>
-           <span class="skill-tag">JavaScript</span>
-           <span class="skill-tag">React</span>
-        </div>
-      </div>
-
-      <div class="skill-group">
-        <h4>BACKEND_ENG & DB</h4>
-        <div class="skill-list">
-          <span class="skill-tag">Java (OOPs, Collections)</span>
-          <span class="skill-tag">Java (JDBC, ODBC)</span>
-          <span class="skill-tag">Python</span>
-          <span class="skill-tag">Node.js</span>
-          <span class="skill-tag">Next.js</span>
-          <span class="skill-tag">SQL</span>
-          <span class="skill-tag">MongoDB</span>
-        </div>
-      </div>
-
-      <div class="skill-group">
-        <h4>TOOLS</h4>
-        <div class="skill-list">
-          <span class="skill-tag">GitHub Actions</span>
-          <span class="skill-tag">Git / GitHub</span>
-          <span class="skill-tag">JUnit</span>
-          <span class="skill-tag">Jenkins</span>
-          <span class="skill-tag">VS Code</span>
-          <span class="skill-tag">IntelliJ IDEA</span>
-          <span class="skill-tag">Generative AI</span>
-        </div>
-      </div>
-
+    <!-- Middle orbit: 4 icons -->
+    <div class="orbit-track orbit-middle">
+        <span class="orbit-item"><span class="orbit-icon"><i class="fab fa-react"></i></span></span>
+        <span class="orbit-item"><span class="orbit-icon"><i class="fab fa-js"></i></span></span>
+        <span class="orbit-item"><span class="orbit-icon"><i class="fab fa-html5"></i></span></span>
+        <span class="orbit-item"><span class="orbit-icon"><i class="fab fa-css3-alt"></i></span></span>
     </div>
-  </div>
+
+    <!-- Inner orbit: 3 icons -->
+    <div class="orbit-track orbit-inner">
+        <span class="orbit-item"><span class="orbit-icon"><i class="fab fa-node-js"></i></span></span>
+        <span class="orbit-item"><span class="orbit-icon"><i class="fas fa-database"></i></span></span>
+        <span class="orbit-item"><span class="orbit-icon"><i class="fab fa-windows"></i></span></span>
+    </div>
+
+    <!-- Central core -->
+    <div class="orbit-center">
+        <span class="orbit-center-glow"></span>
+        <i class="fas fa-code"></i>
+        <strong>DEV</strong>
+        <small>MY TECH STACK</small>
+    </div>
+
 </div>
 
-  <div id="certsModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="certsModalTitle">
-    <div class="modal-content wireframe-modal">
-      <button class="close-modal" data-modal-close="certsModal" aria-label="Close Modal" title="Close">&times;</button>
-      
-      <h2 class="wireframe-header" id="certsModalTitle">
-       CERTIFICATIONS_LOG
-      </h2>
-      
-      <div class="modal-body wireframe-body">
-        <div class="cert-list">
 
-          <div class="cert-item wireframe-item">
-            <div class="cert-details">
-              <h4>GitHub Actions</h4>
-              <p>Authority: Microsoft</p>
-              <small>[Issued: 2026]</small>
-            </div>
-            <a href="https://learn.microsoft.com/en-us/users/anukalppandey-7160/credentials/3430bc4a5892320?ref=https%3A%2F%2Fwww.linkedin.com%2F" target="_blank" rel="noopener noreferrer" class="cert-link-btn">
-              Verify <i class="fas fa-external-link-alt"></i>
-            </a>
-          </div>
+                    <!-- SKILL CATEGORIES -->
 
-          <div class="cert-item wireframe-item">
-            <div class="cert-details">
-              <h4>5-Day AI Agents Intensive Course</h4>
-              <p>Authority: Google</p>
-              <small>[Issued: 2025]</small>
-            </div>
-            <a href="https://www.kaggle.com/certification/badges/itskailpy/105" target="_blank" rel="noopener noreferrer" class="cert-link-btn">
-              Verify <i class="fas fa-external-link-alt"></i>
-            </a>
-          </div>
-          
-          <div class="cert-item wireframe-item">
-            <div class="cert-details">
-              <h4>AI-Upskilling-certificate</h4>
-              <p>Authority: Qualcomm academy</p>
-              <small>[Issued: 2026]</small>
-            </div>
-            <a href="https://drive.google.com/file/d/1HC6-ze6Ygm4_dzwXyUcnY8vRTXxZYPhU/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="cert-link-btn" title="View Certificate">
-              Verify <i class="fas fa-external-link-alt"></i>
-            </a>
-          </div>
+                    <div class="skills-category-grid">
 
-          <div class="cert-item wireframe-item">
-            <div class="cert-details">
-              <h4>Web Development</h4>
-              <p>Authority: Skills desire</p>
-              <small>[Issued: 2025]</small>
-            </div>
-            <a href="https://drive.google.com/file/d/1XawYTiotk08nayta1KrA8qKttfJIHRWW/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="cert-link-btn">
-              Verify <i class="fas fa-external-link-alt"></i>
-            </a>
-          </div>
+                        <div class="skills-category">
+                            <div class="skills-category-title">
+                                <i class="fas fa-laptop-code"></i>
+                                <h5>Frontend Development</h5>
+                            </div>
 
-          <div class="cert-item wireframe-item">
-            <div class="cert-details">
-              <h4>Java</h4>
-              <p>Authority: Infosys</p>
-              <small>[Issued: 2025]</small>
-            </div>
-            <a href="https://drive.google.com/file/d/1pLmv618G8cqWOQQllDGqj75qc2s39CWT/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="cert-link-btn" title="View Certificate">
-              Verify <i class="fas fa-external-link-alt"></i>
-            </a>
-          </div>
-          
-          <div class="cert-item wireframe-item">
-            <div class="cert-details">
-              <h4>Python</h4>
-              <p>Authority: Infosys</p>
-              <small>[Issued: 2024]</small>
-            </div>
-            <a href="https://drive.google.com/file/d/1PJ4TJ5gqWrtlVyO2FxAKa6QbXFT4qFrx/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="cert-link-btn" title="View Certificate">
-              Verify <i class="fas fa-external-link-alt"></i>
-            </a>
-          </div>
+                            <div class="skills-chip-list">
+                                <span class="skill-chip">HTML</span>
+                                <span class="skill-chip">CSS</span>
+                                <span class="skill-chip">JavaScript</span>
+                                <span class="skill-chip">TypeScript</span>
+                                <span class="skill-chip">React</span>
+                                <span class="skill-chip">Next.js</span>
+                                <span class="skill-chip">Bootstrap</span>
+                                <span class="skill-chip">Tailwind CSS</span>
+                            </div>
+                        </div>
 
-          <div class="cert-item wireframe-item">
-            <div class="cert-details">
-              <h4>Database Management System Part - 1</h4>
-              <p>Authority: Infosys</p>
-              <small>[Issued: 2025]</small>
-            </div>
-            <a href="https://drive.google.com/file/d/1o-0zDr7dKe4EwUfowAf07q2xnAxpp09M/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="cert-link-btn" title="View Certificate">
-              Verify <i class="fas fa-external-link-alt"></i>
-            </a>
-          </div>
 
-          <div class="cert-item wireframe-item">
-            <div class="cert-details">
-              <h4>Database Management System Part - 2</h4>
-              <p>Authority: Infosys</p>
-              <small>[Issued: 2025]</small>
-            </div>
-            <a href="https://drive.google.com/file/d/1pTMUaCCQ8TBJs7vpqVS6B-xL3HdH6Su5/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="cert-link-btn" title="View Certificate">
-              Verify <i class="fas fa-external-link-alt"></i>
-            </a>
-          </div>
+                        <div class="skills-category">
+                            <div class="skills-category-title">
+                                <i class="fas fa-server"></i>
+                                <h5>Backend & Database</h5>
+                            </div>
 
-          <div class="cert-item wireframe-item">
-            <div class="cert-details">
-              <h4>TCS iON Career Edge - Young Professional</h4>
-              <p>Authority: TCS</p>
-              <small>[Issued: 2023]</small>
+                            <div class="skills-chip-list">
+                                <span class="skill-chip">Java</span>
+                                <span class="skill-chip">Python</span>
+                                <span class="skill-chip">C++</span>
+                                <span class="skill-chip">Node.js</span>
+                                <span class="skill-chip">Express.js</span>
+                                <span class="skill-chip">SQL</span>
+                                <span class="skill-chip">MongoDB</span>
+                                <span class="skill-chip">Mongoose</span>
+                            </div>
+                        </div>
+
+
+                        <div class="skills-category">
+                            <div class="skills-category-title">
+                                <i class="fas fa-tools"></i>
+                                <h5>Tools & Platforms</h5>
+                            </div>
+
+                            <div class="skills-chip-list">
+                                <span class="skill-chip">Git</span>
+                                <span class="skill-chip">GitHub</span>
+                                <span class="skill-chip">GitHub Actions</span>
+                                <span class="skill-chip">VS Code</span>
+                                <span class="skill-chip">Jupyter Notebook</span>
+                                <span class="skill-chip">OpenCV</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =================================
+                     CERTIFICATIONS PANEL
+                ================================== -->
+
+                <div
+                    class="skills-panel"
+                    id="certsPanel"
+                    role="tabpanel"
+                    aria-labelledby="certsTab"
+                    tabindex="0"
+                    hidden>
+
+                    <div class="panel-heading">
+                        <div>
+                            <span class="panel-overline">
+                                LEARNING & RECOGNITION
+                            </span>
+
+                            <h4>Certification Achievements</h4>
+
+                            <p>
+                                Courses, certifications and milestones.
+                            </p>
+                        </div>
+                    </div>
+
+
+                    <div class="certification-grid">
+
+                        <!-- Replace # with your real certificate links -->
+
+                        <article class="achievement-card">
+                            <div class="achievement-icon">
+                                <i class="fab fa-github"></i>
+                            </div>
+
+                            <div class="achievement-info">
+                                <span class="achievement-type">DEVELOPER TOOLS</span>
+                                <h5>GitHub Actions</h5>
+                                <p>GitHub</p>
+                                <small>2025</small>
+                            </div>
+
+                            <a href="#"
+                               class="achievement-link"
+                               aria-label="View GitHub Actions certificate">
+                                <i class="fas fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </article>
+
+
+                        <article class="achievement-card">
+                            <div class="achievement-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+
+                            <div class="achievement-info">
+                                <span class="achievement-type">ARTIFICIAL INTELLIGENCE</span>
+                                <h5>AI Agents Intensive</h5>
+                                <p>Kaggle</p>
+                                <small>2025</small>
+                            </div>
+
+                            <a href="#"
+                               class="achievement-link"
+                               aria-label="View AI Agents Intensive certificate">
+                                <i class="fas fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </article>
+
+
+                        <article class="achievement-card">
+                            <div class="achievement-icon">
+                                <i class="fas fa-code"></i>
+                            </div>
+
+                            <div class="achievement-info">
+                                <span class="achievement-type">PROGRAMMING</span>
+                                <h5>Web Development</h5>
+                                <p>Update issuer</p>
+                                <small>Update year</small>
+                            </div>
+
+                            <a href="#"
+                               class="achievement-link"
+                               aria-label="View Web Development certificate">
+                                <i class="fas fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </article>
+
+
+                        <article class="achievement-card">
+                            <div class="achievement-icon">
+                                <i class="fab fa-java"></i>
+                            </div>
+
+                            <div class="achievement-info">
+                                <span class="achievement-type">PROGRAMMING</span>
+                                <h5>Java</h5>
+                                <p>Update issuer</p>
+                                <small>Update year</small>
+                            </div>
+
+                            <a href="#"
+                               class="achievement-link"
+                               aria-label="View Java certificate">
+                                <i class="fas fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </article>
+
+                    </div>
+
+                </div>
+
+
+                <!-- HUB FOOTER -->
+
+                <footer class="skills-hub-footer">
+                    <span>
+                        <span class="skills-live-dot"></span>
+                        CONTINUOUSLY LEARNING
+                    </span>
+
+                    <span class="hub-footer-code">
+                        ANUKALP.DEV / PROFILE
+                    </span>
+                </footer>
+
             </div>
-            <a href="https://drive.google.com/file/d/11ldDTzWOLwWaWc8lUQ3BaF2xg1jLKAkl/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="cert-link-btn" title="View Certificate">
-              Verify <i class="fas fa-external-link-alt"></i>
-            </a>
-          </div>
+
+
+            <!-- RIGHT COLUMN RESERVED FOR ANOTHER SECTION -->
+
+            <aside class="skills-side-slot"
+                   aria-label="Additional portfolio content">
+                <!-- Add your next portfolio component here -->
+            </aside>
 
         </div>
-      </div>
+
     </div>
-  </div>
 
-<!-- Project section -->
+</section>
 
-  <section id="projects" class="section projects">
-    <div class="watermark-cg" aria-hidden="true"><b>PROJECTS</b></div>
-    <h2 class="sr-only">Projects</h2>
+
+<!-- =========================================
+     PROJECTS - 3D STACKED CARD CAROUSEL
+========================================= -->
+
+<section id="projects" class="section projects">
+
+    <div class="watermark-cg" aria-hidden="true">
+        <b>PROJECTS</b>
+    </div>
+
+    <h2 class="sr-only">Featured Projects</h2>
 
     <div class="container">
-      <!-- <h2 class="section-heading hidden-up">Featured Projects</h2> -->
-      <p class="section-sub section-sub--mono hidden-up">Building AI and Modern Web Solutions</p>
-      <div class="project-carousel-wrapper">
-        <div class="project-track" id="projectTrack" tabindex="0" role="region" aria-label="Projects carousel">
-          
-          <div class="project-card hidden-up">
-            <div class="project-img">
-              <img loading="lazy" decoding="async" src="image/multi agent coach.png" alt="Multi AI Interview Coach Agent">
-              <div class="overlay">
-                <a href="https://github.com/anukalp2804/Multi-Ai-Interview-Coach-Agent" target="_blank" rel="noopener noreferrer" title="Source Code"><i class="fab fa-github"></i></a>
-              </div>
-            </div>
-            <div class="project-info">
-              <div class="project-top">
-                <h3>Multi AI Interview Coach Agent</h3>
-                <i class="fab fa-github"></i>
-              </div>
-              <p>An interactive interview platform using multi-agent architecture (Orchestrator, Interviewer, Evaluator) for adaptive assessments and automated feedback.</p>
-              <div class="tags">
-                <span>Python</span><span>Streamlit</span><span>SQLite</span><span>AI Agents</span>
-              </div>
-            </div>
-          </div>
 
-          <div class="project-card hidden-up">
-            <div class="project-img">
-              <img loading="lazy" decoding="async" src="image/attendance.png" alt="Realtime Face Attendance System">
-              <div class="overlay">
-                <a href="https://github.com/anukalp2804/Realtime-Face-Attendance-System" target="_blank" rel="noopener noreferrer" title="Source Code"><i class="fab fa-github"></i></a>
-              </div>
-            </div>
-            <div class="project-info">
-              <div class="project-top">
-                <h3>Realtime Face Attendance System</h3>
-                <i class="fab fa-github"></i>
-              </div>
-              <p>An automated attendance solution capturing student identity via real-time facial recognition and securely logging data into a SQL database.</p>
-              <div class="tags">
-                <span>Python</span><span>OpenCV</span><span>SQL</span>
-              </div>
-            </div>
-          </div>
+        <p class="section-sub section-sub--mono hidden-up">
+            A selection of things I've designed, developed and built.
+        </p>
 
-          <div class="project-card hidden-up">
-            <div class="project-img">
-              <img loading="lazy" decoding="async" src="image/LMS.png" alt="Library Management System">
-              <div class="overlay">
-                <a href="https://github.com/anukalp2804/Library-Management-System-using-Java" target="_blank" title="Source Code" rel="noopener"><i class="fab fa-github"></i></a>
-              </div>
-            </div>
-            <div class="project-info">
-              <div class="project-top">
-                <h3>Library Management System</h3>
-                <i class="fab fa-github"></i>
-              </div>
-              <p>A robust desktop application handling core library operations with a normalized MySQL database for efficient inventory and user management.</p>
-               <div class="tags">
-                <span>Java</span><span>JDBC</span><span>MySQL</span>
-              </div>
-            </div>
-          </div>
+        <div class="project-stack-section">
 
-          <div class="project-card hidden-up">
-            <div class="project-img">
-              <img loading="lazy" decoding="async" src="image/calender.png" alt="Modern Three-Panel Calendar">
-              <div class="overlay">
-                <a href="https://github.com/anukalp2804/Modern-Three-Panel-Flask-Calendar" target="_blank" rel="noopener noreferrer" title="Source Code"><i class="fab fa-github"></i></a>
-              </div>
-            </div>
-            <div class="project-info">
-              <div class="project-top">
-                <h3>Modern Three-Panel Calendar</h3>
-                <i class="fab fa-github"></i>
-              </div>
-              <p>A sleek web-based calendar application featuring a unique three-panel interface for efficient daily, weekly, and monthly event scheduling.</p>
-              <div class="tags">
-                <span>Python</span><span>Flask</span><span>HTML/CSS</span>
-              </div>
-            </div>
-          </div>
+            <div
+                class="project-stack"
+                id="projectStack"
+                aria-label="Featured projects carousel"
+                tabindex="0"
+                role="region"
+            >
 
-          <div class="project-card hidden-up">
-            <div class="project-img">
-              <img loading="lazy" decoding="async" src="image/register.png" alt="Authentication-Gateway">
-              <div class="overlay">
-                <a href="https://github.com/anukalp2804/Authentication-Gateway" target="_blank" rel="noopener noreferrer" title="Source Code"><i class="fab fa-github"></i></a>
-              </div>
+                <!-- Project 1 -->
+                <article class="stack-card">
+
+                    <img
+                        src="image/multi agent coach.png"
+                        alt="Multi AI Interview Coach Agent"
+                        class="stack-card-image"
+                        loading="lazy"
+                        draggable="false"
+                    >
+
+                    <div class="stack-card-shade"></div>
+
+                    <div class="stack-card-content">
+
+                        <span class="stack-card-category">
+                            AI & MACHINE LEARNING
+                        </span>
+
+                        <h3>Multi AI Interview Coach Agent</h3>
+
+                        <p>
+                            An adaptive interview preparation platform
+                            powered by multiple AI agents.
+                        </p>
+
+                        <div class="stack-card-bottom">
+                            <div class="stack-card-tags">
+                                <span>Python</span>
+                                <span>Streamlit</span>
+                                <span>AI Agents</span>
+                            </div>
+
+                            <a
+                                href="https://github.com/anukalp2804/Multi-Ai-Interview-Coach-Agent"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="stack-card-link"
+                                aria-label="View Multi AI Interview Coach Agent on GitHub"
+                            >
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Project 2 -->
+                <article class="stack-card">
+
+                    <img
+                        src="image/attendance.png"
+                        alt="Realtime Face Attendance System"
+                        class="stack-card-image"
+                        loading="lazy"
+                        draggable="false"
+                    >
+
+                    <div class="stack-card-shade"></div>
+
+                    <div class="stack-card-content">
+
+                        <span class="stack-card-category">
+                            COMPUTER VISION
+                        </span>
+
+                        <h3>Realtime Face Attendance System</h3>
+
+                        <p>
+                            Automated student attendance using
+                            real-time facial recognition.
+                        </p>
+
+                        <div class="stack-card-bottom">
+                            <div class="stack-card-tags">
+                                <span>Python</span>
+                                <span>OpenCV</span>
+                                <span>SQL</span>
+                            </div>
+
+                            <a
+                                href="https://github.com/anukalp2804/Realtime-Face-Attendance-System"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="stack-card-link"
+                                aria-label="View Realtime Face Attendance System on GitHub"
+                            >
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Project 3 -->
+                <article class="stack-card">
+
+                    <img
+                        src="image/LMS.png"
+                        alt="Library Management System"
+                        class="stack-card-image"
+                        loading="lazy"
+                        draggable="false"
+                    >
+
+                    <div class="stack-card-shade"></div>
+
+                    <div class="stack-card-content">
+
+                        <span class="stack-card-category">
+                            DESKTOP APPLICATION
+                        </span>
+
+                        <h3>Library Management System</h3>
+
+                        <p>
+                            A Java desktop application for managing
+                            books, members and library operations.
+                        </p>
+
+                        <div class="stack-card-bottom">
+                            <div class="stack-card-tags">
+                                <span>Java</span>
+                                <span>JDBC</span>
+                                <span>MySQL</span>
+                            </div>
+
+                            <a
+                                href="https://github.com/anukalp2804/Library-Management-System-using-Java"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="stack-card-link"
+                                aria-label="View Library Management System on GitHub"
+                            >
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Project 4 -->
+                <article class="stack-card">
+
+                    <img
+                        src="image/calender.png"
+                        alt="Modern Three-Panel Calendar"
+                        class="stack-card-image"
+                        loading="lazy"
+                        draggable="false"
+                    >
+
+                    <div class="stack-card-shade"></div>
+
+                    <div class="stack-card-content">
+
+                        <span class="stack-card-category">
+                            WEB APPLICATION
+                        </span>
+
+                        <h3>Modern Three-Panel Calendar</h3>
+
+                        <p>
+                            A web calendar for organizing daily,
+                            weekly and monthly schedules.
+                        </p>
+
+                        <div class="stack-card-bottom">
+                            <div class="stack-card-tags">
+                                <span>Python</span>
+                                <span>Flask</span>
+                                <span>HTML/CSS</span>
+                            </div>
+
+                            <a
+                                href="https://github.com/anukalp2804/Modern-Three-Panel-Flask-Calendar"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="stack-card-link"
+                                aria-label="View Three-Panel Calendar on GitHub"
+                            >
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- Project 5 -->
+                <article class="stack-card">
+
+                    <img
+                        src="image/register.png"
+                        alt="Authentication Gateway"
+                        class="stack-card-image"
+                        loading="lazy"
+                        draggable="false"
+                    >
+
+                    <div class="stack-card-shade"></div>
+
+                    <div class="stack-card-content">
+
+                        <span class="stack-card-category">
+                            WEB DEVELOPMENT
+                        </span>
+
+                        <h3>Authentication Gateway</h3>
+
+                        <p>
+                            A reusable authentication interface
+                            for login and user registration.
+                        </p>
+
+                        <div class="stack-card-bottom">
+                            <div class="stack-card-tags">
+                                <span>React</span>
+                                <span>Vite</span>
+                                <span>CSS</span>
+                            </div>
+
+                            <a
+                                href="https://github.com/anukalp2804/Authentication-Gateway"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="stack-card-link"
+                                aria-label="View Authentication Gateway on GitHub"
+                            >
+                                <i class="fab fa-github"></i>
+                            </a>
+                        </div>
+
+                    </div>
+
+                </article>
+
             </div>
-            <div class="project-info">
-              <div class="project-top">
-                <h3>Authentication Gateway</h3>
-                <i class="fab fa-github"></i>
-              </div>
-              <p>A secure authentication gateway for managing user login and registration with seamless integration across multiple services.</p>
-              <div class="tags">
-                <span>React.js</span><span>Vite</span><span>CSS</span>
-              </div>
-            </div>
-          </div>
+
+
+            <!-- Pagination dots -->
+            <div
+                class="project-stack-pagination"
+                id="projectStackPagination"
+                aria-label="Choose a project"
+            ></div>
+
+            <p class="project-stack-hint">
+                <i class="fas fa-hand-pointer"></i>
+                Swipe, drag or select a dot to explore
+            </p>
 
         </div>
-      </div>
-
-      <div class="project-navigation hidden-up">
-        <button class="nav-btn" id="prevBtn" type="button" aria-label="Previous project"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
-        <button class="nav-btn" id="nextBtn" type="button" aria-label="Next project"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
-      </div>
 
     </div>
-  </section>
+
+</section>
+
 
 
 <!-- GitHub Section -->

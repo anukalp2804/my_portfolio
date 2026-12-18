@@ -319,194 +319,1789 @@ h1, h2, h3, h4 { font-family: var(--font-display); }
 .about-content-box p:last-child { margin-bottom: 0; }
 
 
+/* =====================================================
+   7. UNIFIED SKILLS & CERTIFICATIONS HUB
+   Complete Responsive Stylesheet
+===================================================== */
+
+/* =====================================================
+   1. MAIN LAYOUT
+===================================================== */
+
+.skills-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1000px);
+    justify-content: center;
+    align-items: start;
+    width: 100%;
+}
+
+.skills-hub {
+    --hub-glow: rgba(230, 173, 50, .16);
+
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: 1000px;
+    min-width: 0;
+    justify-self: center;
+    margin-inline: auto;
+    padding: clamp(18px, 2.2vw, 24px) clamp(20px, 3vw, 32px);
+    overflow: hidden;
+    background: var(--bg-card, #171821);
+    border: 1px solid var(--border-color, rgba(255,255,255,.12));
+    border-radius: 24px;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    box-shadow: 0 20px 55px rgba(0,0,0,.12);
+}
+
+.skills-hub::before {
+    content: "";
+    position: absolute;
+    inset: -60%;
+    z-index: -2;
+    pointer-events: none;
+
+    background: conic-gradient(
+        from 0deg,
+        transparent,
+        var(--hub-glow),
+        transparent 25%,
+        transparent 55%,
+        var(--hub-glow),
+        transparent 80%
+    );
+
+    animation: skillsHubGlow 22s linear infinite;
+}
+
+.skills-hub::after {
+    content: "";
+    position: absolute;
+    inset: 1px;
+    z-index: -1;
+    pointer-events: none;
+
+    background: var(--bg-card, #171821);
+    border-radius: inherit;
+}
+
+@keyframes skillsHubGlow {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =====================================================
+   2. HEADER
+===================================================== */
+
+.skills-hub-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 14px;
+}
+
+.skills-hub-kicker {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--text-muted, #aaa);
+    font-size: .66rem;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.skills-live-dot {
+    display: inline-block;
+    flex: 0 0 7px;
+
+    width: 7px;
+    height: 7px;
+
+    background: var(--primary, #e6ad32);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--primary, #e6ad32);
+
+    animation: livePulse 2s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: .45; }
+}
+
+.skills-hub-header h3 {
+    margin: 10px 0 5px;
+
+    color: var(--text-main, #fff);
+    font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+    font-weight: 800;
+    letter-spacing: -.6px;
+}
+
+.skills-hub-header p {
+    margin: 0;
+
+    color: var(--text-muted, #aaa);
+    font-size: .83rem;
+    line-height: 1.6;
+}
+
+.skills-hub-index {
+    padding-top: 5px;
+
+    color: var(--primary, #e6ad32);
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* =====================================================
+   3. ANIMATED TABS
+===================================================== */
+
+.skills-tabs {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+
+    padding: 5px;
+    margin-bottom: 16px;
+
+    background: rgba(128,128,128,.09);
+    border: 1px solid var(--border-color, rgba(255,255,255,.12));
+    border-radius: 13px;
+}
+
+.skills-tab {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    min-width: 0;
+    padding: 13px 8px;
+
+    color: var(--text-muted, #aaa);
+    background: transparent;
+    border: 0;
+    border-radius: 9px;
+
+    font: inherit;
+    font-size: .82rem;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: color .3s ease;
+}
+
+.skills-tab.active {
+    color: #fff;
+}
+
+.skills-tab i {
+    font-size: .9rem;
+}
+
+.skills-tab-indicator {
+    position: absolute;
+    z-index: 1;
+
+    top: 5px;
+    bottom: 5px;
+    left: 5px;
+
+    width: calc(50% - 7.5px);
+
+    background: var(--primary, #e6ad32);
+    border-radius: 9px;
+
+    box-shadow: 0 5px 18px var(--hub-glow);
+
+    transition: transform .4s cubic-bezier(.2,.8,.2,1);
+}
+
+.skills-tabs[data-active="certs"] .skills-tab-indicator {
+    transform: translateX(100%);
+}
+
+.skills-tab:focus-visible {
+    outline: 2px solid var(--primary, #e6ad32);
+    outline-offset: 3px;
+}
+
+/* =====================================================
+   4. SKILLS AND CERTIFICATION PANELS
+===================================================== */
+
+.skills-panel {
+    min-width: 0;
+    animation: panelEnter .4s ease both;
+}
+
+.skills-panel[hidden] {
+    display: none !important;
+}
+
+@keyframes panelEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.panel-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-bottom: 12px;
+}
+
+.panel-overline {
+    color: var(--primary, #e6ad32);
+    font-size: .6rem;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+.panel-heading h4 {
+    margin: 6px 0;
+
+    color: var(--text-main, #fff);
+    font-size: 1.25rem;
+    font-weight: 800;
+}
+
+.panel-heading p {
+    margin: 0;
+
+    color: var(--text-muted, #aaa);
+    font-size: .77rem;
+    line-height: 1.5;
+}
+
+.panel-count {
+    flex-shrink: 0;
+
+    padding: 6px 9px;
+
+    color: var(--primary, #e6ad32);
+    background: rgba(230,173,50,.08);
+    border: 1px solid var(--border-color, rgba(255,255,255,.12));
+    border-radius: 30px;
+
+    font-size: .56rem;
+    font-weight: 800;
+    letter-spacing: .6px;
+}
+
+/* =====================================================
+   5. TECHNOLOGY ORBIT SYSTEM
+===================================================== */
+
+.tech-orbit {
+    --orbit-accent: var(--primary, #f5c542);
+    --orbit-line: rgba(160,160,180,.28);
+    --orbit-panel: var(--bg-card, #171821);
+    --orbit-text: var(--text-main, #fff);
+
+    position: relative;
+    isolation: isolate;
+
+    display: grid;
+    place-items: center;
+
+    width: min(100%, 340px);
+    aspect-ratio: 1;
+
+    margin: 5px auto 15px;
+
+    overflow: visible;
+}
+
+/* Background ambient glow */
+
+.orbit-ambient {
+    position: absolute;
+    z-index: -1;
+
+    width: 65%;
+    height: 65%;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+        circle,
+        rgba(230,173,50,.18) 0%,
+        rgba(230,173,50,.06) 38%,
+        transparent 72%
+    );
+
+    filter: blur(28px);
+
+    animation: orbitAmbient 5s ease-in-out infinite alternate;
+}
+
+@keyframes orbitAmbient {
+    from {
+        transform: scale(.78);
+        opacity: .4;
+    }
+
+    to {
+        transform: scale(1.18);
+        opacity: .9;
+    }
+}
+
+/* =====================================================
+   6. THREE INDEPENDENT ORBIT RINGS
+===================================================== */
+
+.orbit-track {
+    position: absolute;
+
+    top: 50%;
+    left: 50%;
+
+    width: var(--orbit-diameter);
+    height: var(--orbit-diameter);
+
+    border: 1px solid var(--orbit-line);
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+
+    animation: orbitRotation var(--orbit-speed) linear infinite;
+
+    will-change: transform;
+}
+
+/* OUTER ORBIT: 5 ICONS */
 
 /* =========================================
-   7. ARSENAL (SKILLS) SECTION
+   ORBIT ICON ANGLES — CSP SAFE
 ========================================= */
-.card-header { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; width: 100%; }
 
-.card-icon {
-  font-size: 2rem; color: var(--primary);
-  margin-bottom: 0; background: var(--tint); 
-  width: 60px; height: 60px;
-  display: flex; align-items: center; justify-content: center; 
-  border-radius: 15px; flex-shrink: 0;
+/* Outer orbit: 5 icons */
+.orbit-outer > .orbit-item:nth-child(1) { --angle: 0deg; }
+.orbit-outer > .orbit-item:nth-child(2) { --angle: 72deg; }
+.orbit-outer > .orbit-item:nth-child(3) { --angle: 144deg; }
+.orbit-outer > .orbit-item:nth-child(4) { --angle: 216deg; }
+.orbit-outer > .orbit-item:nth-child(5) { --angle: 288deg; }
+
+/* Middle orbit: 4 icons */
+.orbit-middle > .orbit-item:nth-child(1) { --angle: 0deg; }
+.orbit-middle > .orbit-item:nth-child(2) { --angle: 90deg; }
+.orbit-middle > .orbit-item:nth-child(3) { --angle: 180deg; }
+.orbit-middle > .orbit-item:nth-child(4) { --angle: 270deg; }
+
+/* Inner orbit: 3 icons */
+.orbit-inner > .orbit-item:nth-child(1) { --angle: 0deg; }
+.orbit-inner > .orbit-item:nth-child(2) { --angle: 120deg; }
+.orbit-inner > .orbit-item:nth-child(3) { --angle: 240deg; }
+
+
+/* Separate keyframes prevent animation-name conflicts */
+
+@keyframes outerOrbitRotation {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
 }
 
+@keyframes middleOrbitRotation {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
 
-.arsenal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    to {
+        transform: translate(-50%, -50%) rotate(-360deg);
+    }
+}
 
-.arsenal-card {
-  background: var(--bg-card); border: 2px solid var(--border-color);
-  padding: 40px; border-radius: 20px; position: relative;
-  transition: var(--transition);
-  display: flex; flex-direction: column; align-items: flex-start;
-  backdrop-filter: blur(10px);
-}
-[data-theme="light"] .arsenal-card {
-  box-shadow: var(--shadow);
-  background: rgba(128, 127, 128, 0.2);
-  border: 1px solid rgba(0, 0, 0, 0.1); opacity: 1; 
-}
-.arsenal-card:hover { transform: translateY(-5px); border-color: var(--primary); }
-.arsenal-card h3 { font-size: 1.5rem; margin-bottom: 10px; }
-.arsenal-card p { color: var(--text-muted); margin-bottom: 25px; }
+@keyframes innerOrbitRotation {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
 
-.preview-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
-.cert-preview-list { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 40px; }
-.cert-mini-item {
-  background: var(--bg-color); padding: 8px 12px; border-radius: 8px;
-  font-size: 0.85rem; border: 1px solid var(--border-color);
-  display: flex; align-items: center; gap: 8px; color: var(--text-muted);
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
 }
-[data-theme="light"] .cert-mini-item { background: #f5f5f5; }
 
-.plus-btn {
-  position: absolute; bottom: 30px; right: 30px;
-  width: 50px; height: 50px; border-radius: 50%;
-  background: var(--bg-card); border: 1px solid var(--border-color);
-  color: var(--primary); font-size: 1.2rem; cursor: pointer;
-  transition: var(--transition); display: flex; align-items: center; justify-content: center;
-}
-.plus-btn:hover { background: var(--primary); color: #fff; transform: rotate(90deg) scale(1.1); }
-[data-theme="light"] .plus-btn { background: #f0f0f0; }
+/* =====================================================
+   7. FIXED ICON DISTRIBUTION
+===================================================== */
 
-/* MODALS (Wireframe Style) */
-.modal-overlay {
-  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-  background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px);
-  z-index: 2000; display: flex; align-items: center; justify-content: center;
-  opacity: 0; visibility: hidden; transition: var(--transition);
-}
-.modal-overlay.active { opacity: 1; visibility: visible; }
+/*
+   Each orbit-item occupies the full circular track.
+   Its angle positions the icon around the circle.
+   Do not add another positioning transform to orbit-item.
+*/
 
-.modal-content {
-  background: var(--bg-color); border: 1px solid var(--border-color);
-  padding: 40px; border-radius: 20px; width: 90%; max-width: 600px;
-  position: relative; transform: scale(0.8); transition: var(--transition);
-  max-height: 85vh; overflow-y: auto;
+.tech-orbit .orbit-track > .orbit-item {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(var(--angle));
+    transform-origin: center;
 }
-[data-theme="light"] .modal-content { background: #fff; }
-.modal-overlay.active .modal-content { transform: scale(1); }
 
-.close-modal {
-  position: absolute; top: 20px; right: 20px;
-  background: none; border: none; font-size: 2rem; color: var(--text-muted);
-  cursor: pointer; transition: 0.2s;
-}
-.close-modal:hover { color: var(--accent); }
-.modal-content h2 { color: var(--primary); margin-bottom: 30px; display: flex; align-items: center; gap: 15px; }
-
-.skill-group { margin-bottom: 25px; }
-.skill-group h4 { color: var(--text-main); margin-bottom: 10px; border-left: 3px solid var(--secondary); padding-left: 10px; }
-.skill-list { display: flex; flex-wrap: wrap; gap: 12px; }
-.skill-tag {
-  background: var(--bg-card); padding: 8px 16px; border-radius: 30px;
-  font-size: 0.9rem; border: 1px solid var(--border-color);
-  display: flex; align-items: center; gap: 8px; color: var(--text-muted);
-  transition: 0.3s;
-}
-[data-theme="light"] .skill-tag { background: #f0f0f0; }
-.skill-tag:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
-
-/* CERTIFICATIONS LIST & LINKS */
-.cert-list { display: flex; flex-direction: column; gap: 15px; }
-
-.cert-item {
-    display: flex; align-items: center; justify-content: space-between; 
-    gap: 15px; padding: 15px 20px;
-    background: var(--bg-card); border-radius: 10px; 
-    border: 1px solid var(--border-color); transition: var(--transition);
-}
-.wireframe-item {
-    background: rgba(255, 255, 255, 0.02);
-    border-left: 3px solid var(--border-color);
-}
-.wireframe-item:hover {
-    background: rgba(255, 255, 255, 0.05);
-    border-left-color: var(--primary);
-}
-.cert-details h4 { margin: 0; font-size: 1.1rem; }
-.cert-details p { margin: 0; font-size: 0.9rem; color: var(--text-muted); }
-
-/* Verify Button */
-.cert-link-btn {
-    text-decoration: none; font-family: 'Courier New', monospace;
-    font-size: 0.85rem; font-weight: 600; color: var(--primary);
-    border: 1px solid var(--primary); padding: 6px 14px;
-    border-radius: 4px; display: flex; align-items: center; gap: 8px;
-    transition: all 0.3s ease; white-space: nowrap;
-}
-.cert-link-btn:hover { background: var(--primary); color: #fff; box-shadow: 0 0 10px var(--primary); }
-[data-theme="light"] .cert-link-btn { background: transparent; color: var(--primary); }
-[data-theme="light"] .cert-link-btn:hover { background: var(--primary); color: #fff; }
+/*
+   Icon is placed at the top of its orbit.
+   Rotating its parent distributes every icon.
+*/
 
 /* =========================================
-   8. PROJECTS SECTION
+   ORBIT VISIBILITY FIX
 ========================================= */
-.project-carousel-wrapper { position: relative; width: 100%; margin-bottom: 15px; }
 
-.project-track {
-  display: flex; gap: 30px;
-  overflow-x: auto; scroll-behavior: smooth;
-  scroll-snap-type: x mandatory; padding: 20px 5px;
-  scrollbar-width: none; -ms-overflow-style: none;
-}
-.project-track::-webkit-scrollbar { display: none; }
+.tech-orbit {
+    position: relative !important;
+    display: grid !important;
+    place-items: center !important;
 
-.project-card {
-  /* Desktop: 3 cards */
-  flex: 0 0 calc(33.333% - 20px);
-  min-width: 300px; 
-  scroll-snap-align: center; 
-  background: var(--bg-card); border-radius: 20px; overflow: hidden;
-  border: 1px solid var(--border-color); transition: var(--transition); height: 100%;
-  backdrop-filter: blur(var(--card-blur)); -webkit-backdrop-filter: blur(var(--card-blur));
+    width: min(100%, 340px) !important;
+    aspect-ratio: 1 / 1 !important;
+
+    margin: 5px auto 15px !important;
+    overflow: visible !important;
 }
 
-[data-theme="light"] .project-card {
-  box-shadow: var(--shadow); background: rgba(128, 127, 128, 0.2);
-  border: 1px solid rgba(0, 0, 0, 0.1); opacity: 1;
+.tech-orbit .orbit-track {
+    position: absolute !important;
+
+    top: 50% !important;
+    left: 50% !important;
+
+    display: block !important;
+
+    width: var(--orbit-diameter) !important;
+    height: var(--orbit-diameter) !important;
+
+    border: 1px solid rgba(230, 173, 50, 0.65) !important;
+    border-radius: 50% !important;
+
+    opacity: 1 !important;
+    visibility: visible !important;
+
+    transform: translate(-50%, -50%);
 }
 
-.project-card:hover { transform: translateY(-10px); box-shadow: var(--shadow); border-color: var(--primary); }
+/* Ring dimensions */
 
-.project-img { position: relative; overflow: hidden; height: 200px; }
-.project-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
-.project-card:hover .project-img img { transform: scale(1.1); }
-
-.overlay {
-  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-  background: rgba(0, 0, 0, 0.7);
-  display: flex; justify-content: center; align-items: center; gap: 15px;
-  opacity: 0; transition: var(--transition); backdrop-filter: blur(2px);
-}
-.project-card:hover .overlay { opacity: 1; }
-.overlay a {
-  background: #fff; color: #000; width: 45px; height: 45px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
-  transition: var(--transition);
-}
-.overlay a:hover { transform: scale(1.1); background: var(--primary); color: #fff; }
-
-.project-info { padding: 25px; }
-.project-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-.project-info p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px; }
-.tags { display: flex; gap: 10px; flex-wrap: wrap; }
-.tags span {
-  font-size: 0.8rem; color: var(--primary);
-  background: var(--tint); padding: 4px 12px; border-radius: 4px; font-weight: 600;
+.tech-orbit .orbit-outer {
+    --orbit-diameter: 96%;
 }
 
-.project-navigation { display: flex; justify-content: center; align-items: center; gap: 30px; margin-top: 10px; }
-.nav-btn {
-  width: 50px; height: 50px; border-radius: 50%;
-  border: 1px solid var(--border-color); background: var(--bg-card);
-  color: var(--primary); font-size: 1.2rem; cursor: pointer;
-  transition: var(--transition); display: flex; align-items: center; justify-content: center;
-  backdrop-filter: blur(5px);
+.tech-orbit .orbit-middle {
+    --orbit-diameter: 69%;
 }
-.nav-btn:hover { background: var(--primary); color: #fff; transform: scale(1.1); }
+
+.tech-orbit .orbit-inner {
+    --orbit-diameter: 43%;
+}
+
+/* Orbit icon positions */
+
+.tech-orbit .orbit-track > .orbit-item {
+    position: absolute !important;
+    inset: 0 !important;
+
+    width: 100% !important;
+    height: 100% !important;
+
+    transform: rotate(var(--angle));
+    transform-origin: 50% 50%;
+}
+
+/* Icon appearance */
+
+.tech-orbit .orbit-icon {
+    position: absolute !important;
+    top: 0 !important;
+    left: 50% !important;
+
+    display: grid !important;
+    place-items: center !important;
+
+    width: 42px !important;
+    height: 42px !important;
+
+    transform: translate(-50%, -50%) !important;
+
+    border: 1px solid rgba(255,255,255,.3) !important;
+    border-radius: 50% !important;
+
+    background: #24232b !important;
+    color: #f5c542 !important;
+
+    font-size: 19px !important;
+    box-shadow: 0 5px 18px rgba(0,0,0,.4) !important;
+
+    z-index: 4;
+}
+
+/* Keep center visible */
+
+.tech-orbit .orbit-center {
+    position: relative !important;
+    z-index: 10 !important;
+}
+
+/* Ensure all three rings rotate */
+
+.tech-orbit .orbit-outer {
+    animation: outerOrbitRotation 38s linear infinite !important;
+}
+
+.tech-orbit .orbit-middle {
+    animation: middleOrbitRotation 27s linear infinite !important;
+}
+
+.tech-orbit .orbit-inner {
+    animation: innerOrbitRotation 19s linear infinite !important;
+}
+
+/* Mobile sizing */
+
+@media (max-width: 600px) {
+    .tech-orbit {
+        width: min(100%, 310px) !important;
+    }
+
+    .tech-orbit .orbit-icon {
+        width: 36px !important;
+        height: 36px !important;
+        font-size: 16px !important;
+    }
+}
+
+
+.orbit-icon {
+    position: absolute;
+
+    top: 0;
+    left: 50%;
+
+    display: grid;
+    place-items: center;
+
+    width: 44px;
+    height: 44px;
+
+    transform: translate(-50%, -50%);
+
+    color: var(--orbit-text);
+    background: var(--orbit-panel);
+
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 50%;
+
+    font-size: 1.25rem;
+    line-height: 1;
+
+    box-shadow:
+        0 5px 18px rgba(0,0,0,.25),
+        inset 0 0 10px rgba(255,255,255,.05);
+
+    pointer-events: auto;
+
+    transition:
+        background .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease,
+        scale .3s ease;
+}
+
+.orbit-icon i {
+    display: block;
+    line-height: 1;
+}
+
+/* =====================================================
+   8. KEEP TECHNOLOGY ICONS UPRIGHT
+===================================================== */
+
+/*
+   The rings rotate independently.
+   Icons counter-rotate to remain upright.
+*/
+
+.orbit-outer .orbit-icon {
+    animation: outerIconCounter 38s linear infinite;
+}
+
+.orbit-middle .orbit-icon {
+    animation: middleIconCounter 27s linear infinite;
+}
+
+.orbit-inner .orbit-icon {
+    animation: innerIconCounter 19s linear infinite;
+}
+
+@keyframes outerIconCounter {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(-360deg);
+    }
+}
+
+@keyframes middleIconCounter {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+@keyframes innerIconCounter {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(-360deg);
+    }
+}
+
+/* =====================================================
+   9. TECHNOLOGY BRAND COLORS
+===================================================== */
+
+/* Outer: Java, Python, GitHub, Linux, Git */
+
+.orbit-outer .orbit-item:nth-child(1) i { color: #f89820; }
+.orbit-outer .orbit-item:nth-child(2) i { color: #3776ab; }
+.orbit-outer .orbit-item:nth-child(3) i { color: var(--orbit-text); }
+.orbit-outer .orbit-item:nth-child(4) i { color: #fcc624; }
+.orbit-outer .orbit-item:nth-child(5) i { color: #f05032; }
+
+/* Middle: React, JavaScript, HTML5, CSS3 */
+
+.orbit-middle .orbit-item:nth-child(1) i { color: #61dafb; }
+.orbit-middle .orbit-item:nth-child(2) i { color: #f7df1e; }
+.orbit-middle .orbit-item:nth-child(3) i { color: #e34f26; }
+.orbit-middle .orbit-item:nth-child(4) i { color: #1572b6; }
+
+/* Inner: Node.js, MongoDB, Windows */
+
+.orbit-inner .orbit-item:nth-child(1) i { color: #68a063; }
+.orbit-inner .orbit-item:nth-child(2) i { color: #47a248; }
+.orbit-inner .orbit-item:nth-child(3) i { color: #00a4ef; }
+
+/* Hover effect */
+
+.orbit-icon:hover {
+    z-index: 20;
+
+    background: var(--orbit-accent);
+    border-color: var(--orbit-accent);
+
+    box-shadow:
+        0 0 15px var(--orbit-accent),
+        0 0 30px rgba(230,173,50,.3);
+
+    scale: 1.2;
+}
+
+/* Pause animation when exploring */
+
+.tech-orbit:hover .orbit-track,
+.tech-orbit:hover .orbit-icon,
+.tech-orbit:focus-within .orbit-track,
+.tech-orbit:focus-within .orbit-icon {
+    animation-play-state: paused;
+}
+
+/* =====================================================
+   10. CENTRAL DEV CORE
+===================================================== */
+
+.orbit-center {
+    position: relative;
+    z-index: 5;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    width: clamp(76px, 23%, 104px);
+    aspect-ratio: 1;
+
+    color: var(--orbit-text);
+    background: var(--orbit-panel);
+
+    border: 1.5px solid var(--orbit-accent);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 15px rgba(230,173,50,.25),
+        0 0 35px rgba(230,173,50,.14),
+        inset 0 0 18px rgba(230,173,50,.1);
+
+    animation: coreFloat 4s ease-in-out infinite;
+}
+
+.orbit-center > i {
+    color: var(--orbit-accent);
+    font-size: clamp(1.05rem, 4vw, 1.55rem);
+    line-height: 1;
+}
+
+.orbit-center strong {
+    font-size: clamp(.95rem, 4vw, 1.35rem);
+    font-weight: 900;
+    letter-spacing: 2px;
+    line-height: 1;
+}
+
+.orbit-center small {
+    color: var(--text-muted, #aaa);
+    font-size: clamp(.35rem, 1.4vw, .48rem);
+    font-weight: 800;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.orbit-center-glow {
+    position: absolute;
+    inset: -8px;
+
+    border: 1px solid var(--orbit-accent);
+    border-radius: 50%;
+
+    opacity: .4;
+
+    animation: coreGlow 3s ease-in-out infinite;
+}
+
+@keyframes coreGlow {
+    0%, 100% {
+        transform: scale(.95);
+        opacity: .2;
+    }
+
+    50% {
+        transform: scale(1.12);
+        opacity: .75;
+    }
+}
+
+@keyframes coreFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+/* =====================================================
+   11. SKILL CATEGORIES
+===================================================== */
+
+.skills-category-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.skills-category {
+    min-width: 0;
+    padding: 12px;
+
+    background: rgba(128,128,128,.045);
+    border: 1px solid var(--border-color, rgba(255,255,255,.12));
+    border-radius: 13px;
+
+    transition: transform .3s ease, border-color .3s ease;
+}
+
+.skills-category:last-child {
+    grid-column: 1 / -1;
+}
+
+.skills-category:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary, #e6ad32);
+}
+
+.skills-category-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 12px;
+}
+
+.skills-category-title i {
+    color: var(--primary, #e6ad32);
+    font-size: .9rem;
+}
+
+.skills-category-title h5 {
+    margin: 0;
+    color: var(--text-main, #fff);
+    font-size: .79rem;
+    font-weight: 800;
+}
+
+.skills-chip-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.skill-chip {
+    padding: 6px 10px;
+
+    color: var(--text-muted, #aaa);
+    background: rgba(128,128,128,.08);
+    border: 1px solid var(--border-color, rgba(255,255,255,.12));
+    border-radius: 30px;
+
+    font-size: .68rem;
+    font-weight: 600;
+
+    transition: .25s ease;
+}
+
+.skill-chip:hover {
+    color: #fff;
+    background: var(--primary, #e6ad32);
+    border-color: var(--primary, #e6ad32);
+    transform: translateY(-2px);
+}
+
+/* =====================================================
+   12. CERTIFICATION CARDS
+===================================================== */
+
+.certification-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+}
+
+.achievement-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+
+    min-width: 0;
+    min-height: 108px;
+    padding: 13px;
+
+    background: rgba(128,128,128,.045);
+    border: 1px solid var(--border-color, rgba(255,255,255,.12));
+    border-radius: 13px;
+
+    transition: transform .3s ease, border-color .3s ease;
+}
+
+.achievement-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary, #e6ad32);
+}
+
+.achievement-icon {
+    display: grid;
+    flex: 0 0 36px;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+
+    color: var(--primary, #e6ad32);
+    background: rgba(230,173,50,.09);
+    border: 1px solid var(--border-color, rgba(255,255,255,.12));
+    border-radius: 10px;
+}
+
+.achievement-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.achievement-type {
+    display: block;
+    margin-bottom: 5px;
+
+    color: var(--primary, #e6ad32);
+    font-size: .5rem;
+    font-weight: 800;
+    letter-spacing: .7px;
+}
+
+.achievement-info h5 {
+    margin: 0 0 5px;
+    color: var(--text-main, #fff);
+    font-size: .78rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.achievement-info p,
+.achievement-info small {
+    display: block;
+    margin: 0 0 4px;
+
+    color: var(--text-muted, #aaa);
+    font-size: .63rem;
+    line-height: 1.4;
+}
+
+.achievement-link {
+    display: grid;
+    flex: 0 0 27px;
+    place-items: center;
+
+    width: 27px;
+    height: 27px;
+
+    color: var(--text-muted, #aaa);
+    border: 1px solid var(--border-color, rgba(255,255,255,.12));
+    border-radius: 50%;
+
+    font-size: .65rem;
+    text-decoration: none;
+
+    transition: .25s ease;
+}
+
+.achievement-link:hover {
+    color: #fff;
+    background: var(--primary, #e6ad32);
+    border-color: var(--primary, #e6ad32);
+}
+
+/* =====================================================
+   13. FOOTER
+===================================================== */
+
+.skills-hub-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-top: 14px;
+    padding-top: 10px;
+
+    border-top: 1px solid var(--border-color, rgba(255,255,255,.12));
+
+    color: var(--text-muted, #aaa);
+    font-size: .56rem;
+    font-weight: 700;
+    letter-spacing: .8px;
+}
+
+.skills-hub-footer > span:first-child {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.hub-footer-code {
+    opacity: .7;
+}
+
+.skills-side-slot {
+    display: none;
+    min-width: 0;
+    min-height: 100px;
+}
+
+/* =====================================================
+   14. LIGHT THEME
+===================================================== */
+
+[data-theme="light"] .skills-hub {
+    box-shadow: 0 18px 45px rgba(0,0,0,.07);
+}
+
+[data-theme="light"] .orbit-icon {
+    box-shadow: 0 6px 18px rgba(0,0,0,.1);
+}
+
+[data-theme="light"] .skills-category,
+[data-theme="light"] .achievement-card {
+    background: rgba(255,255,255,.55);
+}
+
+/* =====================================================
+   15. TABLET RESPONSIVENESS
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .skills-layout {
+        grid-template-columns: minmax(0, 1000px);
+    }
+
+    .skills-side-slot {
+        display: none;
+    }
+
+    .skills-hub {
+        max-width: 1000px;
+    }
+
+}
+
+/* =====================================================
+   16. MOBILE RESPONSIVENESS
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .skills-hub {
+        padding: 18px 14px;
+        border-radius: 19px;
+    }
+
+    .skills-hub-header {
+        margin-bottom: 14px;
+    }
+
+    .skills-hub-header h3 {
+        font-size: 1.4rem;
+    }
+
+    .skills-hub-header p {
+        font-size: .74rem;
+    }
+
+    .skills-hub-kicker {
+        font-size: .58rem;
+        letter-spacing: 1.3px;
+    }
+
+    .skills-tab {
+        gap: 6px;
+        padding: 12px 5px;
+        font-size: .72rem;
+    }
+
+    .skills-tab i {
+        font-size: .78rem;
+    }
+
+    .skills-tabs {
+        margin-bottom: 14px;
+    }
+
+    .panel-heading h4 {
+        font-size: 1.08rem;
+    }
+
+    .panel-heading p {
+        font-size: .69rem;
+    }
+
+    .panel-count {
+        font-size: .49rem;
+        padding: 5px 7px;
+    }
+
+    .tech-orbit {
+        width: min(100%, 280px);
+        margin: 8px auto 24px;
+    }
+
+    .orbit-outer {
+        --orbit-diameter: 94%;
+    }
+
+    .orbit-middle {
+        --orbit-diameter: 68%;
+    }
+
+    .orbit-inner {
+        --orbit-diameter: 43%;
+    }
+
+    .orbit-icon {
+        width: 37px;
+        height: 37px;
+        font-size: 1rem;
+    }
+
+    .orbit-center {
+        width: 82px;
+    }
+
+    .skills-category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-category:last-child {
+        grid-column: auto;
+    }
+
+    .certification-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .achievement-card {
+        min-height: 95px;
+    }
+
+}
+
+/* =====================================================
+   17. SMALL PHONES
+===================================================== */
+
+@media (max-width: 380px) {
+
+    .skills-hub {
+        padding: 15px 11px;
+    }
+
+    .skills-tab {
+        font-size: .66rem;
+        gap: 5px;
+    }
+
+    .skills-tab i {
+        font-size: .72rem;
+    }
+
+    .tech-orbit {
+        width: min(100%, 280px);
+    }
+
+    .orbit-outer {
+        --orbit-diameter: 94%;
+    }
+
+    .orbit-middle {
+        --orbit-diameter: 67%;
+    }
+
+    .orbit-inner {
+        --orbit-diameter: 43%;
+    }
+
+    .orbit-icon {
+        width: 33px;
+        height: 33px;
+        font-size: .9rem;
+    }
+
+    .orbit-center {
+        width: 76px;
+    }
+
+    .skills-hub-footer {
+        font-size: .48rem;
+    }
+
+}
+
+/* =====================================================
+   18. VERY SMALL DEVICES
+===================================================== */
+
+@media (max-width: 320px) {
+
+    .skills-hub {
+        padding: 13px 9px;
+    }
+
+    .tech-orbit {
+        width: 100%;
+    }
+
+    .orbit-icon {
+        width: 30px;
+        height: 30px;
+        font-size: .82rem;
+    }
+
+    .orbit-center {
+        width: 70px;
+    }
+
+    .orbit-center small {
+        font-size: .34rem;
+    }
+
+}
+
+/* =====================================================
+   19. REDUCED MOTION ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .skills-hub::before,
+    .skills-live-dot,
+    .orbit-ambient,
+    .orbit-track,
+    .orbit-icon,
+    .orbit-center,
+    .orbit-center-glow {
+        animation: none !important;
+    }
+
+    .skills-tab-indicator,
+    .skills-panel,
+    .skills-category,
+    .skill-chip,
+    .achievement-card,
+    .achievement-link {
+        transition: none !important;
+    }
+
+}
+
+/* =========================================
+   8. PROJECTS - 3D STACKED CAROUSEL
+========================================= */
+
+
+/* =========================================
+   PROJECT SWIPE CARD STACK
+   Enhanced Desktop + Responsive Design
+========================================= */
+
+.project-stack-section {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 25px 0 15px;
+}
+
+/* =========================================
+   MAIN STACK
+========================================= */
+
+.project-stack {
+    position: relative;
+    width: min(100%, 500px);
+    height: 590px;
+    margin: 0 auto;
+    perspective: 1400px;
+    touch-action: pan-y;
+    outline: none;
+}
+
+/* =========================================
+   CARDS
+========================================= */
+
+.stack-card {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    width: 100%;
+    height: 100%;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 28px;
+
+    box-shadow: 0 25px 60px rgba(0,0,0,.38);
+
+    transform-origin: center center;
+
+    transition:
+        transform .55s cubic-bezier(.2,.8,.2,1),
+        opacity .45s ease,
+        filter .45s ease,
+        box-shadow .45s ease;
+
+    will-change: transform;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* =========================================
+   PROJECT IMAGE
+========================================= */
+
+.stack-card-image {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    pointer-events: none;
+    -webkit-user-drag: none;
+
+    transition: transform .7s ease;
+}
+
+.stack-card[data-position="active"]:hover .stack-card-image {
+    transform: scale(1.04);
+}
+
+/* =========================================
+   DARK GRADIENT
+========================================= */
+
+.stack-card-shade {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,.02) 12%,
+        rgba(0,0,0,.12) 38%,
+        rgba(0,0,0,.8) 72%,
+        rgba(0,0,0,.96) 100%
+    );
+
+    pointer-events: none;
+}
+
+/* =========================================
+   CARD CONTENT
+========================================= */
+
+.stack-card-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    padding: 30px 28px 26px;
+
+    color: #fff;
+}
+
+.stack-card-category {
+    display: inline-block;
+    margin-bottom: 13px;
+
+    color: var(--primary);
+    font-size: .76rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.stack-card-content h3 {
+    margin: 0 0 12px;
+    color: #fff;
+
+    font-size: 1.55rem;
+    line-height: 1.3;
+    font-weight: 800;
+}
+
+.stack-card-content p {
+    margin: 0 0 22px;
+    max-width: 420px;
+
+    color: rgba(255,255,255,.82);
+    font-size: .94rem;
+    line-height: 1.7;
+}
+
+/* =========================================
+   BOTTOM CONTENT
+========================================= */
+
+.stack-card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.stack-card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.stack-card-tags span {
+    padding: 7px 12px;
+
+    color: #fff;
+    background: rgba(255,255,255,.12);
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 20px;
+
+    font-size: .76rem;
+    font-weight: 600;
+
+    backdrop-filter: blur(8px);
+}
+
+/* =========================================
+   GITHUB LINK
+========================================= */
+
+.stack-card-link {
+    display: grid;
+    flex: 0 0 43px;
+    place-items: center;
+
+    width: 43px;
+    height: 43px;
+
+    color: #fff;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 50%;
+
+    font-size: 1.15rem;
+    text-decoration: none;
+
+    transition: var(--transition);
+}
+
+.stack-card-link:hover {
+    color: #fff;
+    background: var(--primary);
+    border-color: var(--primary);
+    transform: scale(1.1);
+}
+
+/* =========================================
+   3D STACK POSITIONS
+========================================= */
+
+.stack-card[data-position="active"] {
+    z-index: 5;
+    opacity: 1;
+    filter: brightness(1);
+
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+
+    box-shadow: 0 28px 65px rgba(0,0,0,.42);
+}
+
+.stack-card[data-position="next"] {
+    z-index: 4;
+    opacity: .85;
+    filter: brightness(.65);
+
+    transform: translate3d(35px, -5px, -55px) rotate(7deg) scale(.94);
+}
+
+.stack-card[data-position="third"] {
+    z-index: 3;
+    opacity: .6;
+    filter: brightness(.45);
+
+    transform: translate3d(-32px, 6px, -100px) rotate(-7deg) scale(.88);
+}
+
+.stack-card[data-position="hidden"] {
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+
+    transform: translate3d(0, 20px, -150px) scale(.82);
+}
+
+/* =========================================
+   DRAGGING
+========================================= */
+
+.stack-card.is-dragging {
+    transition: none !important;
+    cursor: grabbing;
+
+    transform:
+        translate3d(var(--drag-x, 0px), var(--drag-y, 0px), 0)
+        rotate(var(--drag-rotate, 0deg))
+        scale(1);
+}
+
+/* =========================================
+   SWIPING AWAY
+========================================= */
+
+.stack-card.is-exiting {
+    z-index: 10;
+    opacity: 0;
+    pointer-events: none;
+
+    transform:
+        translate3d(var(--exit-x, 500px), 30px, 0)
+        rotate(var(--exit-rotate, 18deg))
+        scale(.82);
+}
+
+/* =========================================
+   PAGINATION DOTS
+========================================= */
+
+.project-stack-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    margin-top: 35px;
+    min-height: 14px;
+}
+
+.project-stack-dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+
+    background: var(--text-muted);
+    border: none;
+    border-radius: 20px;
+
+    opacity: .35;
+    cursor: pointer;
+
+    transition:
+        width .3s ease,
+        opacity .3s ease,
+        background .3s ease;
+}
+
+.project-stack-dot.active {
+    width: 29px;
+    opacity: 1;
+    background: var(--primary);
+}
+
+.project-stack-dot:hover {
+    opacity: 1;
+}
+
+.project-stack-dot:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+}
+
+/* =========================================
+   SWIPE HINT
+========================================= */
+
+.project-stack-hint {
+    margin: 18px 0 0;
+    color: var(--text-muted);
+    font-size: .82rem;
+    text-align: center;
+}
+
+.project-stack-hint i {
+    margin-right: 6px;
+    color: var(--primary);
+}
+
+/* =========================================
+   LIGHT THEME
+========================================= */
+
+[data-theme="light"] .stack-card {
+    box-shadow: 0 20px 45px rgba(0,0,0,.18);
+}
+
+[data-theme="light"] .stack-card-shade {
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,.02) 10%,
+        rgba(0,0,0,.2) 40%,
+        rgba(0,0,0,.85) 75%,
+        rgba(0,0,0,.97) 100%
+    );
+}
+
+/* =========================================
+   LARGE DESKTOP
+========================================= */
+
+@media (min-width: 1400px) {
+    .project-stack {
+        width: min(100%, 520px);
+        height: 610px;
+    }
+
+    .stack-card-content {
+        padding: 32px 30px 28px;
+    }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+    .project-stack {
+        width: min(90%, 420px);
+        height: 520px;
+    }
+
+    .stack-card-content {
+        padding: 25px 22px 22px;
+    }
+
+    .stack-card-content h3 {
+        font-size: 1.35rem;
+    }
+
+    .stack-card-content p {
+        font-size: .86rem;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .project-stack-section {
+        padding: 18px 0 12px;
+    }
+
+    .project-stack {
+        width: min(86vw, 360px);
+        height: clamp(420px, 125vw, 490px);
+    }
+
+    .stack-card {
+        border-radius: 23px;
+    }
+
+    .stack-card[data-position="next"] {
+        transform: translate3d(19px, -3px, -45px) rotate(6deg) scale(.94);
+    }
+
+    .stack-card[data-position="third"] {
+        transform: translate3d(-18px, 4px, -85px) rotate(-6deg) scale(.88);
+    }
+
+    .stack-card-content {
+        padding: 21px 18px 19px;
+    }
+
+    .stack-card-category {
+        font-size: .68rem;
+        margin-bottom: 10px;
+    }
+
+    .stack-card-content h3 {
+        font-size: 1.2rem;
+    }
+
+    .stack-card-content p {
+        font-size: .79rem;
+        line-height: 1.6;
+        margin-bottom: 17px;
+    }
+
+    .stack-card-tags {
+        gap: 5px;
+    }
+
+    .stack-card-tags span {
+        padding: 5px 8px;
+        font-size: .64rem;
+    }
+
+    .stack-card-link {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+        font-size: 1rem;
+    }
+
+    .project-stack-pagination {
+        margin-top: 28px;
+    }
+
+    .project-stack-hint {
+        font-size: .7rem;
+    }
+}
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 360px) {
+
+    .project-stack {
+        width: 88vw;
+        height: 410px;
+    }
+
+    .stack-card-content {
+        padding: 16px 14px;
+    }
+
+    .stack-card-content h3 {
+        font-size: 1.05rem;
+    }
+
+    .stack-card-content p {
+        font-size: .72rem;
+    }
+
+    .stack-card-category {
+        font-size: .59rem;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .stack-card,
+    .stack-card-image,
+    .project-stack-dot,
+    .stack-card-link {
+        transition: none !important;
+    }
+}
 
 /* =========================================
    9. GITHUB CONTRIBUTION DASHBOARD
