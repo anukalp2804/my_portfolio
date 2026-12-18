@@ -129,31 +129,554 @@ contactForm.addEventListener('submit', async (e) => {
 });
 
 
+/* =========================================
+   UNIFIED SKILLS & CERTIFICATIONS HUB
+   Accessible Tabs + Keyboard Navigation
+========================================= */
+
+(() => {
+
+    function initializeSkillsHub() {
+
+        const hubs = document.querySelectorAll(".skills-hub");
+
+        hubs.forEach(hub => {
+
+            const tabContainer = hub.querySelector(".skills-tabs");
+
+            const tabs = Array.from(
+                hub.querySelectorAll(".skills-tab")
+            );
+
+            const panels = Array.from(
+                hub.querySelectorAll(".skills-panel")
+            );
+
+            if (!tabContainer || tabs.length !== 2 || panels.length !== 2) {
+                console.warn("Skills Hub: Tabs or panels are missing.");
+                return;
+            }
+
+            /* =====================================
+               ACTIVATE TAB
+            ===================================== */
+
+            function activateTab(selectedTab, moveFocus = false) {
+
+                const targetId =
+                    selectedTab.getAttribute("aria-controls");
+
+                const targetPanel =
+                    hub.querySelector(`#${targetId}`);
+
+                if (!targetPanel || !panels.includes(targetPanel)) {
+                    return;
+                }
+
+                // Update selected tab
+                tabs.forEach(tab => {
+
+                    const active = tab === selectedTab;
+
+                    tab.classList.toggle("active", active);
+
+                    tab.setAttribute(
+                        "aria-selected",
+                        String(active)
+                    );
+
+                    tab.tabIndex = active ? 0 : -1;
+
+                });
+
+                // Move the animated tab indicator
+                tabContainer.dataset.active =
+                    targetId === "certsPanel" ? "certs" : "skills";
+
+                // Show only the selected panel
+                panels.forEach(panel => {
+                    panel.hidden = panel !== targetPanel;
+                });
+
+                // Restart panel entrance animation
+                targetPanel.style.animation = "none";
+
+                void targetPanel.offsetHeight;
+
+                targetPanel.style.animation = "";
+
+                if (moveFocus) {
+                    selectedTab.focus();
+                }
+
+            }
+
+
+            /* =====================================
+               TAB CLICK
+            ===================================== */
+
+            tabs.forEach(tab => {
+
+                tab.addEventListener("click", () => {
+                    activateTab(tab);
+                });
+
+            });
+
+
+            /* =====================================
+               KEYBOARD NAVIGATION
+            ===================================== */
+
+            tabs.forEach((tab, index) => {
+
+                tab.addEventListener("keydown", event => {
+
+                    let nextIndex = index;
+
+                    switch (event.key) {
+
+                        case "ArrowRight":
+                            nextIndex = (index + 1) % tabs.length;
+                            break;
+
+                        case "ArrowLeft":
+                            nextIndex =
+                                (index - 1 + tabs.length) % tabs.length;
+                            break;
+
+                        case "Home":
+                            nextIndex = 0;
+                            break;
+
+                        case "End":
+                            nextIndex = tabs.length - 1;
+                            break;
+
+                        default:
+                            return;
+
+                    }
+
+                    event.preventDefault();
+
+                    activateTab(tabs[nextIndex], true);
+
+                });
+
+            });
+
+
+            /* =====================================
+               INITIAL TAB
+            ===================================== */
+
+            const initialTab =
+                tabs.find(tab =>
+                    tab.getAttribute("aria-selected") === "true"
+                ) || tabs[0];
+
+            activateTab(initialTab);
+
+        });
+
+    }
+
+
+    /* =====================================
+       INITIALIZE AFTER DOM IS READY
+    ===================================== */
+
+    if (document.readyState === "loading") {
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            initializeSkillsHub,
+            { once: true }
+        );
+
+    } else {
+
+        initializeSkillsHub();
+
+    }
+
+})();
+
+
 // --- Projects Carousel Navigation ---
-const track = document.getElementById('projectTrack');
-const prevBtn = document.getElementById('prevBtn');
-const nextBtn = document.getElementById('nextBtn');
 
-// Scroll step = real card width + gap (works at every screen size)
-function cardStep() {
-  const card = track.querySelector('.project-card');
-  if (!card) return 380;
-  const styles = getComputedStyle(track);
-  const gap = parseFloat(styles.columnGap || styles.gap) || 0;
-  return card.getBoundingClientRect().width + gap;
-}
+/* =========================================
+   PROJECTS - 3D STACKED CARD CAROUSEL
+========================================= */
 
-function updateCarouselButtons() {
-  const maxScroll = track.scrollWidth - track.clientWidth - 2;
-  prevBtn.disabled = track.scrollLeft <= 2;
-  nextBtn.disabled = track.scrollLeft >= maxScroll;
-}
+(() => {
 
-nextBtn.addEventListener('click', () => track.scrollBy({ left: cardStep(), behavior: 'smooth' }));
-prevBtn.addEventListener('click', () => track.scrollBy({ left: -cardStep(), behavior: 'smooth' }));
-track.addEventListener('scroll', updateCarouselButtons, { passive: true });
-window.addEventListener('resize', updateCarouselButtons);
-updateCarouselButtons();
+    const deck = document.getElementById("projectStack");
+    const pagination = document.getElementById("projectStackPagination");
+
+    if (!deck || !pagination) return;
+
+    const cards = Array.from(
+        deck.querySelectorAll(".stack-card")
+    );
+
+    const total = cards.length;
+
+    if (!total) return;
+
+    const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    let activeIndex = 0;
+    let isAnimating = false;
+
+    // Pointer / swipe state
+    let pointerDown = false;
+    let dragging = false;
+
+    let startX = 0;
+    let startY = 0;
+    let currentX = 0;
+    let startTime = 0;
+
+    const SWIPE_THRESHOLD = 75;
+    const ANIMATION_DURATION = prefersReducedMotion ? 0 : 480;
+
+    /* =====================================
+       CREATE PAGINATION DOTS
+    ===================================== */
+
+    const dots = cards.map((card, index) => {
+
+        const dot = document.createElement("button");
+
+        dot.type = "button";
+        dot.className = "project-stack-dot";
+
+        dot.setAttribute(
+            "aria-label",
+            `Show project ${index + 1}`
+        );
+
+        dot.setAttribute(
+            "aria-current",
+            index === 0 ? "true" : "false"
+        );
+
+        dot.addEventListener("click", () => {
+            goToProject(index);
+        });
+
+        pagination.appendChild(dot);
+
+        return dot;
+
+    });
+
+    /* =====================================
+       UPDATE CARDS AND DOTS
+    ===================================== */
+
+    function renderStack() {
+
+        cards.forEach((card, index) => {
+
+            const position =
+                (index - activeIndex + total) % total;
+
+            let state = "hidden";
+
+            if (position === 0) {
+                state = "active";
+            } else if (position === 1) {
+                state = "next";
+            } else if (position === 2) {
+                state = "third";
+            }
+
+            card.dataset.position = state;
+
+            const isActive = position === 0;
+
+            card.setAttribute(
+                "aria-hidden",
+                String(!isActive)
+            );
+
+            card.inert = !isActive;
+
+            // Reset previous drag styles.
+            card.classList.remove(
+                "is-dragging",
+                "is-exiting"
+            );
+
+            card.style.removeProperty("--drag-x");
+            card.style.removeProperty("--drag-y");
+            card.style.removeProperty("--drag-rotate");
+            card.style.removeProperty("--exit-x");
+            card.style.removeProperty("--exit-rotate");
+
+        });
+
+        dots.forEach((dot, index) => {
+
+            const isActive = index === activeIndex;
+
+            dot.classList.toggle("active", isActive);
+
+            dot.setAttribute(
+                "aria-current",
+                String(isActive)
+            );
+
+        });
+
+    }
+
+    /* =====================================
+       NEXT / PREVIOUS PROJECT
+    ===================================== */
+
+    function changeProject(direction) {
+
+        if (isAnimating || total < 2) return;
+
+        isAnimating = true;
+
+        const activeCard = cards[activeIndex];
+
+        const exitDistance =
+            Math.max(window.innerWidth, deck.clientWidth) * 1.2;
+
+        activeCard.style.setProperty(
+            "--exit-x",
+            `${direction * exitDistance}px`
+        );
+
+        activeCard.style.setProperty(
+            "--exit-rotate",
+            `${direction * 18}deg`
+        );
+
+        activeCard.classList.add("is-exiting");
+
+        window.setTimeout(() => {
+
+            activeIndex =
+                (activeIndex + direction + total) % total;
+
+            renderStack();
+
+            isAnimating = false;
+
+        }, ANIMATION_DURATION);
+
+    }
+
+    /* =====================================
+       GO TO SELECTED PROJECT
+    ===================================== */
+
+    function goToProject(index) {
+
+        if (isAnimating || index === activeIndex) return;
+
+        isAnimating = true;
+
+        const activeCard = cards[activeIndex];
+
+        const direction = index > activeIndex ? 1 : -1;
+
+        activeCard.style.setProperty(
+            "--exit-x",
+            `${direction * 180}px`
+        );
+
+        activeCard.style.setProperty(
+            "--exit-rotate",
+            `${direction * 12}deg`
+        );
+
+        activeCard.classList.add("is-exiting");
+
+        window.setTimeout(() => {
+
+            activeIndex = index;
+
+            renderStack();
+
+            isAnimating = false;
+
+        }, ANIMATION_DURATION);
+
+    }
+
+    /* =====================================
+       POINTER DOWN
+    ===================================== */
+
+    deck.addEventListener("pointerdown", event => {
+
+        if (isAnimating) return;
+
+        // Allow GitHub links to work normally.
+        if (event.target.closest("a, button")) return;
+
+        pointerDown = true;
+        dragging = false;
+
+        startX = event.clientX;
+        startY = event.clientY;
+        currentX = event.clientX;
+
+        startTime = performance.now();
+
+        try {
+            deck.setPointerCapture(event.pointerId);
+        } catch (error) {
+            // Continue without pointer capture if unavailable.
+        }
+
+    });
+
+    /* =====================================
+       POINTER MOVE
+    ===================================== */
+
+    deck.addEventListener("pointermove", event => {
+
+        if (!pointerDown || isAnimating) return;
+
+        const deltaX = event.clientX - startX;
+        const deltaY = event.clientY - startY;
+
+        currentX = event.clientX;
+
+        // Don't interfere with vertical page scrolling.
+        if (
+            !dragging &&
+            Math.abs(deltaY) > 12 &&
+            Math.abs(deltaY) > Math.abs(deltaX)
+        ) {
+            pointerDown = false;
+            return;
+        }
+
+        if (Math.abs(deltaX) < 4) return;
+
+        dragging = true;
+
+        const activeCard = cards[activeIndex];
+
+        activeCard.classList.add("is-dragging");
+
+        const limitedX = Math.max(
+            -180,
+            Math.min(180, deltaX)
+        );
+
+        activeCard.style.setProperty(
+            "--drag-x",
+            `${limitedX}px`
+        );
+
+        activeCard.style.setProperty(
+            "--drag-y",
+            `${Math.abs(limitedX) * 0.025}px`
+        );
+
+        activeCard.style.setProperty(
+            "--drag-rotate",
+            `${limitedX * 0.055}deg`
+        );
+
+    });
+
+    /* =====================================
+       POINTER UP / SWIPE RELEASE
+    ===================================== */
+
+    function finishSwipe() {
+
+        if (!pointerDown) return;
+
+        pointerDown = false;
+
+        if (!dragging) return;
+
+        dragging = false;
+
+        const deltaX = currentX - startX;
+
+        const elapsed = Math.max(
+            1,
+            performance.now() - startTime
+        );
+
+        const velocity = Math.abs(deltaX) / elapsed;
+
+        const activeCard = cards[activeIndex];
+
+        activeCard.classList.remove("is-dragging");
+
+        const shouldChange =
+            Math.abs(deltaX) > SWIPE_THRESHOLD ||
+            (
+                Math.abs(deltaX) > 40 &&
+                velocity > 0.6
+            );
+
+        if (shouldChange) {
+
+            // Left swipe = next, right swipe = previous.
+            changeProject(deltaX < 0 ? 1 : -1);
+
+        } else {
+
+            // Return the card to the original position.
+            activeCard.style.removeProperty("--drag-x");
+            activeCard.style.removeProperty("--drag-y");
+            activeCard.style.removeProperty("--drag-rotate");
+
+        }
+
+    }
+
+    deck.addEventListener("pointerup", finishSwipe);
+    deck.addEventListener("pointercancel", finishSwipe);
+
+    /* =====================================
+       KEYBOARD NAVIGATION
+    ===================================== */
+
+    deck.addEventListener("keydown", event => {
+
+        if (event.key === "ArrowRight") {
+
+            event.preventDefault();
+            changeProject(1);
+
+        } else if (event.key === "ArrowLeft") {
+
+            event.preventDefault();
+            changeProject(-1);
+
+        }
+
+    });
+
+    /* =====================================
+       INITIALIZE
+    ===================================== */
+
+    renderStack();
+
+})();
+
 
 // --- Particle Network Animation (Canvas) ---
 const canvas = document.getElementById("particle-canvas");
